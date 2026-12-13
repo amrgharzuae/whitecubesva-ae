@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import type { Locale } from "./i18n";
 
 export const WORDPRESS_API_URL =
@@ -1079,14 +1079,17 @@ async function fetchWordPressPages(): Promise<WpPageNode[]> {
   }
 }
 
-export async function getCmsSnapshot(): Promise<CmsSnapshot> {
-  "use cache";
-  cacheTag("cms", "cms-pages");
-  cacheLife("hours");
-
-  const wpNodes = await fetchWordPressPages();
-  return mergeCmsSnapshot(wpNodes);
-}
+export const getCmsSnapshot = unstable_cache(
+  async (): Promise<CmsSnapshot> => {
+    const wpNodes = await fetchWordPressPages();
+    return mergeCmsSnapshot(wpNodes);
+  },
+  ["whitecubes-cms-snapshot"],
+  {
+    tags: ["cms", "cms-pages"],
+    revalidate: 3600,
+  }
+);
 
 export async function getServiceBySlug(
   slug: string

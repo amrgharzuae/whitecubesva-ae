@@ -11,7 +11,7 @@ function detectPreferredLocale(request: NextRequest): "en" | "ar" {
   return DEFAULT_LOCALE;
 }
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip static assets, metadata endpoints, and API routes

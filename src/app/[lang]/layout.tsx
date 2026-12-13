@@ -78,7 +78,10 @@ export async function generateMetadata({
 export default async function LocalizedRootLayout({
   children,
   params,
-}: LayoutProps<"/[lang]">) {
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   if (!isValidLocale(lang)) {
     notFound();

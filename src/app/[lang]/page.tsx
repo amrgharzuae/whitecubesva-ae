@@ -34,7 +34,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   if (!isValidLocale(lang)) {
     notFound();

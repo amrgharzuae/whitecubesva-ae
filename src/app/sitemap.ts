@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { cacheLife } from "next/cache";
 import { getCmsSnapshot } from "@/lib/cms";
 import { SITE_URL } from "@/lib/i18n";
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  cacheLife("hours");
 
   const snapshot = await getCmsSnapshot();
   const now = new Date();

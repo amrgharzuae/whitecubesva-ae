@@ -26,7 +26,9 @@ export async function generateMetadata({
 
 export default async function ContactPage({
   params,
-}: PageProps<"/[lang]/contact">) {
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   if (!isValidLocale(lang)) {
     notFound();

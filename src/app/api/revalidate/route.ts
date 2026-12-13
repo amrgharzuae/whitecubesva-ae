@@ -52,8 +52,8 @@ async function handleRevalidate(request: NextRequest) {
       ? body.path
       : request.nextUrl.searchParams.get("path");
 
-  revalidateTag(tagParam || "cms", "max");
-  revalidateTag("cms-pages", "max");
+  revalidateTag(tagParam || "cms");
+  revalidateTag("cms-pages");
 
   if (pathParam && pathParam.startsWith("/")) {
     revalidatePath(pathParam);

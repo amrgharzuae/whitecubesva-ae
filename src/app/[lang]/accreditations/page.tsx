@@ -65,7 +65,9 @@ const FRAMEWORKS = [
 
 export default async function AccreditationsPage({
   params,
-}: PageProps<"/[lang]/accreditations">) {
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   if (!isValidLocale(lang)) {
     notFound();
