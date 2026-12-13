@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wc-white: #ffffff;
+  --wc-snow: #f7f8fa;
+  --wc-indigo: #13285b;
+  --wc-gold: #c49a45;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--wc-white);
+  --color-surface: var(--wc-snow);
+  --color-indigo: var(--wc-indigo);
+  --color-gold: var(--wc-gold);
+  --font-sans: var(--font-dm-sans), var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), var(--font-ibm-arabic), Georgia, serif;
+  --font-arabic: var(--font-ibm-arabic), var(--font-dm-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #13285b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #13285b;
+  overflow-x: hidden;
+}
+
+/* Display typography: Cormorant Garamond in LTR, IBM Plex Sans Arabic in RTL */
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+[dir="rtl"] {
+  font-family: var(--font-ibm-arabic), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .font-display {
+  font-family: var(--font-ibm-arabic), system-ui, sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.35;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] li {
+  letter-spacing: 0 !important;
+  line-height: 1.8;
 }
