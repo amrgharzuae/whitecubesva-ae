@@ -10,9 +10,18 @@ import { useValuationDrawer } from "./ValuationDrawer";
 interface ServicesExplorerProps {
   locale: Locale;
   services: ServiceItem[];
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
 }
 
-export function ServicesExplorer({ locale, services }: ServicesExplorerProps) {
+export function ServicesExplorer({
+  locale,
+  services,
+  eyebrow,
+  heading,
+  subheading,
+}: ServicesExplorerProps) {
   const isAr = locale === "ar";
   const [activeIndex, setActiveIndex] = useState(0);
   const { openDrawer } = useValuationDrawer();
@@ -31,18 +40,23 @@ export function ServicesExplorer({ locale, services }: ServicesExplorerProps) {
           <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-[#13285B]">
             <CubeMarker />
             <span>
-              {isAr ? "مجالات التقييم والاستشارات" : "Advisory Practice Areas"}
+              {eyebrow ||
+                (isAr
+                  ? "مجالات التقييم والاستشارات"
+                  : "Advisory Practice Areas")}
             </span>
           </div>
           <h2 className="font-display mt-5 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#13285B] tracking-tight">
-            {isAr
-              ? "استكشف خدمات التقييم المعتمدة"
-              : "Explore Our Valuation Practices"}
+            {heading ||
+              (isAr
+                ? "استكشف خدمات التقييم المعتمدة"
+                : "Explore Our Valuation Practices")}
           </h2>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            {isAr
-              ? "اختر التخصص المطلوب للاطلاع على حالات الاستخدام والوثائق المطلوبة وطلب التقييم مباشرة."
-              : "Select a practice discipline to review typical mandates, required documentation, and initiate a scoping request."}
+            {subheading ||
+              (isAr
+                ? "اختر التخصص المطلوب للاطلاع على حالات الاستخدام والوثائق المطلوبة وطلب التقييم مباشرة."
+                : "Select a practice discipline to review typical mandates, required documentation, and initiate a scoping request.")}
           </p>
         </div>
 

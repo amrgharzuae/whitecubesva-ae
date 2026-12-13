@@ -13,6 +13,9 @@ import {
 } from "@/lib/cms";
 import { buildAlternatesMetadata, isValidLocale, type Locale } from "@/lib/i18n";
 
+export const revalidate = 3600;
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const slugs = await getAllServiceSlugs();
   const params: Array<{ lang: string; slug: string }> = [];

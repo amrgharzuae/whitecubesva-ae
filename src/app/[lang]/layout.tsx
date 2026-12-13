@@ -27,7 +27,6 @@ const cormorant = Cormorant_Garamond({
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -37,6 +36,8 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return [{ lang: "en" }, { lang: "ar" }];

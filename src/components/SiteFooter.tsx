@@ -23,16 +23,10 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase text-[#C49A45]">
                 <CubeMarker />
-                <span>
-                  {isAr
-                    ? "استشارة تقييم مباشرة • الإمارات"
-                    : "DIRECT UAE VALUATION DESK"}
-                </span>
+                <span>{settings.footerCtaEyebrow[locale]}</span>
               </div>
               <h2 className="font-display mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#13285B] tracking-tight">
-                {isAr
-                  ? "هل تحتاج لتقييم معتمد قبل البيع أو التمويل؟"
-                  : "Ready to establish certified value before you transact?"}
+                {settings.footerCtaTitle[locale]}
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl">
                 {settings.officeAddress[locale]}
@@ -63,9 +57,7 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
           <div className="lg:col-span-4">
             <BrandMark locale={locale} size="lg" />
             <p className="mt-5 text-sm text-slate-600 max-w-sm leading-relaxed">
-              {isAr
-                ? "مكتب تقييم واستشارات مستقل معتمد وفق معايير RICS والبنوك في دولة الإمارات العربية المتحدة."
-                : "Independent RICS & IVSC aligned property, banking, machinery, and corporate valuation studio serving all seven UAE Emirates."}
+              {settings.footerSummary[locale]}
             </p>
           </div>
 

@@ -8,6 +8,8 @@ import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { getCmsSnapshot } from "@/lib/cms";
 import { buildAlternatesMetadata, isValidLocale, type Locale } from "@/lib/i18n";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: {
@@ -51,7 +53,13 @@ export default async function ServicesPage({
       />
 
       {/* Interactive Two-Pane Explorer */}
-      <ServicesExplorer locale={locale} services={snapshot.services} />
+      <ServicesExplorer
+        locale={locale}
+        services={snapshot.services}
+        eyebrow={page.eyebrow[locale]}
+        heading={page.title[locale]}
+        subheading={page.lead[locale]}
+      />
 
       {/* Practice Directory Bento Cards */}
       <section className="bg-[#FFFFFF] py-20 lg:py-24">

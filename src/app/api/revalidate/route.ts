@@ -52,14 +52,28 @@ async function handleRevalidate(request: NextRequest) {
       ? body.path
       : request.nextUrl.searchParams.get("path");
 
-  revalidateTag(tagParam || "cms");
+  if (tagParam) {
+    revalidateTag(tagParam);
+  }
+  revalidateTag("cms");
   revalidateTag("cms-pages");
 
   if (pathParam && pathParam.startsWith("/")) {
     revalidatePath(pathParam);
   } else {
+    revalidatePath("/[lang]", "layout");
     revalidatePath("/en", "layout");
     revalidatePath("/ar", "layout");
+    revalidatePath("/en");
+    revalidatePath("/ar");
+    revalidatePath("/en/about");
+    revalidatePath("/ar/about");
+    revalidatePath("/en/services");
+    revalidatePath("/ar/services");
+    revalidatePath("/en/accreditations");
+    revalidatePath("/ar/accreditations");
+    revalidatePath("/en/contact");
+    revalidatePath("/ar/contact");
     revalidatePath("/sitemap.xml");
   }
 

@@ -3,97 +3,52 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { HeroSlideItem } from "@/lib/cms";
 import type { Locale } from "@/lib/i18n";
 import { BrandMark, CubeMarker } from "./BrandMark";
 
-export interface HeroSlide {
-  image: string;
-  tag: Record<Locale, string>;
-  title: Record<Locale, string>;
-  subtitle: Record<Locale, string>;
-  hrefSlug: string;
-}
-
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    image: "/images/hero-residential.jpg",
-    tag: {
-      en: "Residential & Luxury Villas",
-      ar: "العقارات السكنية والفلل الفاخرة",
-    },
-    title: {
-      en: "Independent Market Value Before You List or Acquire",
-      ar: "تحديد القيمة السوقية العادلة قبل البيع أو الاستحواذ",
-    },
-    subtitle: {
-      en: "Verified DLD & ADM comparable transaction analysis for penthouses, villas, and residential portfolios.",
-      ar: "تحليل صفقات موثقة من دائرة الأراضي والأملاك للشقق الفاخرة والفلل والمحافظ السكنية.",
-    },
-    hrefSlug: "residential-commercial-real-estate-valuation",
-  },
-  {
-    image: "/images/hero-commercial.jpg",
-    tag: {
-      en: "Commercial & Bank Collateral",
-      ar: "العقارات التجارية والتمويل البنكي",
-    },
-    title: {
-      en: "Credit-Grade RICS Appraisals Approved by UAE Banks",
-      ar: "تقارير RICS معتمدة لدى البنوك ومؤسسات التمويل الإماراتية",
-    },
-    subtitle: {
-      en: "Red Book and IVS compliant valuations for office towers, retail hubs, and mortgage underwriting.",
-      ar: "تقييمات متوافقة مع الكتاب الأحمر وIVS للأبراج المكتبية ومراكز التجزئة والتمويل العقاري.",
-    },
-    hrefSlug: "bank-mortgage-valuations",
-  },
-  {
-    image: "/images/hero-industrial.jpg",
-    tag: {
-      en: "Plant, Machinery & Industrial",
-      ar: "المصانع والآلات والأصول الصناعية",
-    },
-    title: {
-      en: "Technical Asset & IFRS Valuations Across 7 Emirates",
-      ar: "تقييم فني للمصانع والمعدات وفق معايير IFRS عبر الإمارات",
-    },
-    subtitle: {
-      en: "Line-by-line fixed asset audits, depreciated replacement cost, and industrial facility appraisals.",
-      ar: "تدقيق تفصيلي للأصول الثابتة وحساب تكلفة الاستبدال وتقييم المنشآت الصناعية.",
-    },
-    hrefSlug: "plant-machinery-valuation",
-  },
-];
-
-export function HeroSlider({ locale }: { locale: Locale }) {
+export function HeroSlider({
+  locale,
+  slides,
+}: {
+  locale: Locale;
+  slides: HeroSlideItem[];
+}) {
   const isAr = locale === "ar";
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const safeSlides = slides.length > 0 ? slides : [];
+
   useEffect(() => {
+    if (safeSlides.length <= 1) return;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced || paused) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % safeSlides.length);
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, safeSlides.length]);
+
+  if (safeSlides.length === 0) return null;
+
+  const safeIndex = activeIndex % safeSlides.length;
 
   const goPrev = () => {
     setActiveIndex(
-      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+      (prev) => (prev - 1 + safeSlides.length) % safeSlides.length
     );
   };
 
   const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    setActiveIndex((prev) => (prev + 1) % safeSlides.length);
   };
 
-  const currentSlide = HERO_SLIDES[activeIndex];
+  const currentSlide = safeSlides[safeIndex];
 
   return (
     <div
@@ -102,11 +57,11 @@ export function HeroSlider({ locale }: { locale: Locale }) {
       className="relative flex flex-col justify-between h-full min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] w-full rounded-2xl overflow-hidden bg-[#13285B] border border-slate-200/80 shadow-sm"
     >
       {/* Slides Stack */}
-      {HERO_SLIDES.map((slide, idx) => {
-        const isCurrent = idx === activeIndex;
+      {safeSlides.map((slide, idx) => {
+        const isCurrent = idx === safeIndex;
         return (
           <div
-            key={slide.hrefSlug}
+            key={`${slide.hrefSlug}-${idx}`}
             aria-hidden={!isCurrent}
             className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${
               isCurrent
@@ -168,17 +123,16 @@ export function HeroSlider({ locale }: { locale: Locale }) {
           </Link>
 
           <div className="flex items-center gap-3">
-            {/* Slide Indicator Pills */}
             <div
               className="flex items-center gap-1.5"
               role="tablist"
               aria-label={isAr ? "شرائح العرض" : "Hero slides"}
             >
-              {HERO_SLIDES.map((slide, idx) => {
-                const selected = idx === activeIndex;
+              {safeSlides.map((slide, idx) => {
+                const selected = idx === safeIndex;
                 return (
                   <button
-                    key={slide.hrefSlug}
+                    key={`${slide.hrefSlug}-dot-${idx}`}
                     type="button"
                     role="tab"
                     aria-selected={selected}
@@ -194,7 +148,6 @@ export function HeroSlider({ locale }: { locale: Locale }) {
               })}
             </div>
 
-            {/* Prev / Next Buttons */}
             <div className="flex items-center gap-1.5">
               <button
                 type="button"

@@ -6,8 +6,11 @@ export const WORDPRESS_API_URL =
 
 /**
  * Custom WordPress `Page` fields registered by White Cubes `mu-plugin`.
+ * Core 16 fields are always queried; extended fields are queried with
+ * automatic fallback to the core query if the mu-plugin hasn't been updated yet.
  */
 export interface WpPageCustomFields {
+  // Core 16 fields
   wcHeroEyebrowEn?: string | null;
   wcHeroEyebrowAr?: string | null;
   wcHeroTitleEn?: string | null;
@@ -24,6 +27,31 @@ export interface WpPageCustomFields {
   wcServiceSummaryEn?: string | null;
   wcServiceSummaryAr?: string | null;
   wcServiceOrder?: number | null;
+
+  // Extended bilingual fields for full-site WordPress editing
+  wcBodyAr?: string | null;
+  wcHeroSlidesEn?: string | null;
+  wcHeroSlidesAr?: string | null;
+  wcPillarsHeadingEn?: string | null;
+  wcPillarsHeadingAr?: string | null;
+  wcServiceShortLabelEn?: string | null;
+  wcServiceShortLabelAr?: string | null;
+  wcServiceDeliverablesEn?: string | null;
+  wcServiceDeliverablesAr?: string | null;
+  wcServiceUseCasesEn?: string | null;
+  wcServiceUseCasesAr?: string | null;
+  wcServiceDocsEn?: string | null;
+  wcServiceDocsAr?: string | null;
+  wcServiceStandards?: string | null;
+  wcServiceDrawerPurpose?: string | null;
+  wcAccreditationsEn?: string | null;
+  wcAccreditationsAr?: string | null;
+  wcFooterCtaEyebrowEn?: string | null;
+  wcFooterCtaEyebrowAr?: string | null;
+  wcFooterCtaTitleEn?: string | null;
+  wcFooterCtaTitleAr?: string | null;
+  wcFooterSummaryEn?: string | null;
+  wcFooterSummaryAr?: string | null;
 }
 
 export interface WpPageNode extends WpPageCustomFields {
@@ -33,7 +61,6 @@ export interface WpPageNode extends WpPageCustomFields {
   uri: string;
   title: string;
   content?: string | null;
-  excerpt?: string | null;
   modified?: string | null;
   status?: string | null;
   featuredImage?: {
@@ -50,8 +77,23 @@ export interface WpPageNode extends WpPageCustomFields {
 }
 
 export interface PillarItem {
+  badge?: string;
   title: string;
   description: string;
+}
+
+export interface HeroSlideItem {
+  image: string;
+  tag: Record<Locale, string>;
+  title: Record<Locale, string>;
+  subtitle: Record<Locale, string>;
+  hrefSlug: string;
+}
+
+export interface AccreditationItem {
+  code: string;
+  title: Record<Locale, string>;
+  detail: Record<Locale, string>;
 }
 
 export interface ServiceItem {
@@ -80,13 +122,19 @@ export interface SiteSettings {
   emailAddress: string;
   emailHref: string;
   officeAddress: Record<Locale, string>;
+  footerCtaEyebrow: Record<Locale, string>;
+  footerCtaTitle: Record<Locale, string>;
+  footerSummary: Record<Locale, string>;
 }
 
 export interface HomeContent {
   heroEyebrow: Record<Locale, string>;
   heroTitle: Record<Locale, string>;
   heroSubtitle: Record<Locale, string>;
+  pillarsEyebrow: Record<Locale, string>;
+  pillarsHeading: Record<Locale, string>;
   pillars: Record<Locale, PillarItem[]>;
+  slides: HeroSlideItem[];
 }
 
 export interface PageContent {
@@ -111,6 +159,7 @@ export interface CmsSnapshot {
   settings: SiteSettings;
   home: HomeContent;
   services: ServiceItem[];
+  accreditations: AccreditationItem[];
   pages: Record<
     "about" | "services" | "accreditations" | "contact",
     PageContent
@@ -129,68 +178,195 @@ const DEFAULT_SETTINGS: SiteSettings = {
     en: "Business Bay, Dubai, United Arab Emirates — Serving Dubai, Abu Dhabi, Sharjah & Northern Emirates",
     ar: "الخليج التجاري، دبي، الإمارات العربية المتحدة — نخدم دبي وأبوظبي والشارقة والإمارات الشمالية",
   },
+  footerCtaEyebrow: {
+    en: "DIRECT UAE VALUATION DESK",
+    ar: "استشارة تقييم مباشرة • الإمارات",
+  },
+  footerCtaTitle: {
+    en: "Ready to establish certified value before you transact?",
+    ar: "هل تحتاج لتقييم معتمد قبل البيع أو التمويل؟",
+  },
+  footerSummary: {
+    en: "Independent RICS & IVSC aligned property, banking, machinery, and corporate valuation studio serving all seven UAE Emirates.",
+    ar: "مكتب تقييم واستشارات مستقل معتمد وفق معايير RICS والبنوك في دولة الإمارات العربية المتحدة.",
+  },
 };
+
+const DEFAULT_SLIDES: HeroSlideItem[] = [
+  {
+    image: "/images/hero-residential.jpg",
+    tag: {
+      en: "Residential & Luxury Villas",
+      ar: "العقارات السكنية والفلل الفاخرة",
+    },
+    title: {
+      en: "Independent Market Value Before You List or Acquire",
+      ar: "تحديد القيمة السوقية العادلة قبل البيع أو الاستحواذ",
+    },
+    subtitle: {
+      en: "Verified DLD & ADM comparable transaction analysis for penthouses, villas, and residential portfolios.",
+      ar: "تحليل صفقات موثقة من دائرة الأراضي والأملاك للشقق الفاخرة والفلل والمحافظ السكنية.",
+    },
+    hrefSlug: "residential-commercial-real-estate-valuation",
+  },
+  {
+    image: "/images/hero-commercial.jpg",
+    tag: {
+      en: "Commercial & Bank Collateral",
+      ar: "العقارات التجارية والتمويل البنكي",
+    },
+    title: {
+      en: "Credit-Grade RICS Appraisals Approved by UAE Banks",
+      ar: "تقارير RICS معتمدة لدى البنوك ومؤسسات التمويل الإماراتية",
+    },
+    subtitle: {
+      en: "Red Book and IVS compliant valuations for office towers, retail hubs, and mortgage underwriting.",
+      ar: "تقييمات متوافقة مع الكتاب الأحمر وIVS للأبراج المكتبية ومراكز التجزئة والتمويل العقاري.",
+    },
+    hrefSlug: "bank-mortgage-valuations",
+  },
+  {
+    image: "/images/hero-industrial.jpg",
+    tag: {
+      en: "Plant, Machinery & Industrial",
+      ar: "المصانع والآلات والأصول الصناعية",
+    },
+    title: {
+      en: "Technical Asset & IFRS Valuations Across 7 Emirates",
+      ar: "تقييم فني للمصانع والمعدات وفق معايير IFRS عبر الإمارات",
+    },
+    subtitle: {
+      en: "Line-by-line fixed asset audits, depreciated replacement cost, and industrial facility appraisals.",
+      ar: "تدقيق تفصيلي للأصول الثابتة وحساب تكلفة الاستبدال وتقييم المنشآت الصناعية.",
+    },
+    hrefSlug: "plant-machinery-valuation",
+  },
+];
 
 const DEFAULT_HOME: HomeContent = {
   heroEyebrow: {
-    en: "CERTIFIED RICS & BANK-APPROVED VALUATIONS • UAE",
-    ar: "تقييمات معتمدة وفق معايير RICS والبنوك • الإمارات",
+    en: "RICS Regulated • Bank-Approved UAE Valuation Advisory",
+    ar: "معتمد وفق RICS • استشارات تقييم مقبولة لدى البنوك في الإمارات",
   },
   heroTitle: {
-    en: "Before You Sell, Value First — Certified Property & Asset Valuations",
-    ar: "قبل أن تبيع، قيّم أولاً — تقييمات عقارية وأصول معتمدة",
+    en: "Before You Sell, Value First.",
+    ar: "قبل أن تبيع، قيّم أولاً.",
   },
   heroSubtitle: {
     en: "Independent RICS-regulated and UAE bank-approved valuation & advisory reports for property sellers, buyers, financial institutions, and corporate asset portfolios.",
     ar: "تقارير تقييم واستشارات مستقلة معتمدة وفق معايير RICS والبنوك الإماراتية لمُلّاك العقارات والبائعين والمشترين والمؤسسات المالية ومحافظ الأصول المؤسسية.",
   },
+  pillarsEyebrow: {
+    en: "WHY WHITE CUBES",
+    ar: "لماذا وايت كيوبس",
+  },
+  pillarsHeading: {
+    en: "Clarity Before Capital Moves",
+    ar: "وضوح القيمة قبل اتخاذ القرار",
+  },
   pillars: {
     en: [
       {
-        title: "Accurate Market Data",
+        badge: "Market Intelligence",
+        title: "Data-Driven Market Intelligence",
         description:
-          "Verified DLD, ADM, and institutional transaction benchmarks calibrated to live UAE sub-market liquidity.",
+          "Every valuation is anchored in verified Dubai Land Department (DLD) and Abu Dhabi transaction comparables—separating true clearing prices from speculative listing asks.",
       },
       {
-        title: "Certified RICS Reports",
+        badge: "Institutional Standard",
+        title: "Bank-Approved RICS Reports",
         description:
-          "Red Book compliant valuation opinions authored and peer-reviewed by RICS Registered Valuers.",
+          "Red Book and IVS compliant appraisal reports accepted by UAE retail mortgages, corporate credit committees, and financial auditors.",
       },
       {
-        title: "Bank-Approved Appraisals",
+        badge: "Zero Brokerage Conflict",
+        title: "Independent Seller & Buyer Advisory",
         description:
-          "Accepted across leading UAE commercial, retail, and Islamic banking credit committees.",
+          "We operate exclusively as valuation and advisory specialists—never taking brokerage commissions—protecting your position before negotiation.",
       },
       {
-        title: "Data-Driven Pricing",
+        badge: "UAE-Wide Coverage",
+        title: "Fast Turnaround Across All 7 Emirates",
         description:
-          "Empirical yield, comparable sales, and replacement-cost modeling to protect capital before you transact.",
+          "Streamlined site inspections and disciplined reporting timelines spanning Dubai, Abu Dhabi, Sharjah, and the Northern Emirates.",
       },
     ],
     ar: [
       {
-        title: "بيانات سوقية دقيقة",
+        badge: "ذكاء السوق",
+        title: "معلومات سوقية مبنية على البيانات الفعلية",
         description:
-          "مؤشرات صفقات موثّقة من دائرة الأراضي والأملاك والجهات الرسمية تعكس السيولة الفعلية في السوق الإماراتي.",
+          "نستند إلى بيانات الصفقات المسجلة لدى دائرة الأراضي والأملاك والجهات الرسمية لتحليل السيولة الفعلية والأسعار الحقيقية بعيداً عن الأسعار المعلنة.",
       },
       {
-        title: "تقارير RICS معتمدة",
+        badge: "معايير مؤسسية",
+        title: "تقارير RICS معتمدة لدى البنوك",
         description:
-          "تقارير تقييم متوافقة مع الكتاب الأحمر (Red Book) صادرة ومراجعة من مقيّمين مسجّلين لدى RICS.",
+          "تقارير متوافقة مع الكتاب الأحمر (Red Book) ومعايير التقييم الدولية ومقبولة لدى لجان الائتمان في البنوك التجارية والإسلامية.",
       },
       {
-        title: "تقييمات معتمدة لدى البنوك",
+        badge: "استقلالية تامة",
+        title: "استشارات مستقلة للبائع والمشتري",
         description:
-          "مقبولة لدى لجان الائتمان في البنوك التجارية والإسلامية الرائدة في دولة الإمارات.",
+          "نحن لا نعمل في الوساطة العقارية ولا نتقاضى عمولات بيع؛ مما يضمن لك رأياً مهنياً محايداً يحمي قرارك الاستثماري.",
       },
       {
-        title: "تسعير مبني على البيانات",
+        badge: "تغطية إماراتية شاملة",
+        title: "إنجاز سريع عبر جميع الإمارات السبع",
         description:
-          "نمذجة دقيقة للعوائد والمقارنات السوقية وتكلفة الاستبدال لحماية رأس المال قبل اتخاذ قرار البيع أو الشراء.",
+          "معاينة ميدانية سريعة وتسليم منضبط للتقارير في دبي وأبوظبي والشارقة والإمارات الشمالية للعقارات والمصانع والأعمال.",
       },
     ],
   },
+  slides: DEFAULT_SLIDES,
 };
+
+const DEFAULT_ACCREDITATIONS: AccreditationItem[] = [
+  {
+    code: "RICS",
+    title: {
+      en: "RICS Valuation — Global Standards (Red Book)",
+      ar: "معايير التقييم العالمية للمعهد الملكي للمساحين القانونيين (RICS)",
+    },
+    detail: {
+      en: "Every real estate and asset valuation adheres to RICS Red Book mandatory ethics, conflict-of-interest checks, basis of value definitions, and peer-review sign-off protocols.",
+      ar: "يلتزم كل تقييم عقاري وأصولي بأخلاقيات الكتاب الأحمر (Red Book) وفحص تعارض المصالح وتحديد أساس القيمة وبروتوكولات المراجعة الفنية المعتمدة.",
+    },
+  },
+  {
+    code: "DLD",
+    title: {
+      en: "Dubai Land Department (DLD) Benchmarks",
+      ar: "مؤشرات ومعايير دائرة الأراضي والأملاك في دبي (DLD)",
+    },
+    detail: {
+      en: "Valuations are calibrated using verified Dubai transaction registries, master-community title records, and DLD Golden Visa & regulatory valuation thresholds.",
+      ar: "تستند التقييمات إلى سجلات الصفقات الموثقة في دبي وسندات الملكية المعتمدة ومتطلبات التقييم التنظيمية بما في ذلك الإقامة الذهبية.",
+    },
+  },
+  {
+    code: "RERA",
+    title: {
+      en: "Real Estate Regulatory Agency (RERA)",
+      ar: "مؤسسة التنظيم العقاري (RERA)",
+    },
+    detail: {
+      en: "Rental index benchmarking, escrow project monitoring alignment, and jointly owned property (JOP) valuation compliance across regulated Dubai developments.",
+      ar: "تطبيق مؤشرات الإيجار المعتمدة ومواءمة متطلبات حسابات الضمان والملكية المشتركة عبر المشاريع العقارية المنظمة في دبي.",
+    },
+  },
+  {
+    code: "IVSC",
+    title: {
+      en: "International Valuation Standards (IVS)",
+      ar: "معايير التقييم الدولية (IVSC)",
+    },
+    detail: {
+      en: "Full compliance with IVS 100–500 across real property, plant & equipment (IVS 300), and business & intangible asset engagements (IVS 200 / 210) for IFRS 13 and IAS 36.",
+      ar: "امتثال كامل لمعايير التقييم الدولية عبر العقارات والمصانع والمعدات والأعمال والأصول غير الملموسة لأغراض المعايير المحاسبية الدولية IFRS.",
+    },
+  },
+];
 
 const DEFAULT_SERVICES: ServiceItem[] = [
   {
@@ -705,50 +881,98 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
   },
 };
 
-const WP_PAGES_QUERY = /* GraphQL */ `
-  query WhiteCubesPages {
+const CORE_PAGE_FIELDS = /* GraphQL */ `
+  id
+  databaseId
+  slug
+  uri
+  title
+  content
+  modified
+  status
+  featuredImage {
+    node {
+      sourceUrl
+      altText
+    }
+  }
+  parent {
+    node {
+      slug
+    }
+  }
+  wcHeroEyebrowEn
+  wcHeroEyebrowAr
+  wcHeroTitleEn
+  wcHeroTitleAr
+  wcHeroSubtitleEn
+  wcHeroSubtitleAr
+  wcPillarsEn
+  wcPillarsAr
+  wcPhoneDisplay
+  wcWhatsappNumber
+  wcEmailAddress
+  wcOfficeAddressEn
+  wcOfficeAddressAr
+  wcServiceSummaryEn
+  wcServiceSummaryAr
+  wcServiceOrder
+`;
+
+const EXTENDED_PAGE_FIELDS = /* GraphQL */ `
+  ${CORE_PAGE_FIELDS}
+  wcBodyAr
+  wcHeroSlidesEn
+  wcHeroSlidesAr
+  wcPillarsHeadingEn
+  wcPillarsHeadingAr
+  wcServiceShortLabelEn
+  wcServiceShortLabelAr
+  wcServiceDeliverablesEn
+  wcServiceDeliverablesAr
+  wcServiceUseCasesEn
+  wcServiceUseCasesAr
+  wcServiceDocsEn
+  wcServiceDocsAr
+  wcServiceStandards
+  wcServiceDrawerPurpose
+  wcAccreditationsEn
+  wcAccreditationsAr
+  wcFooterCtaEyebrowEn
+  wcFooterCtaEyebrowAr
+  wcFooterCtaTitleEn
+  wcFooterCtaTitleAr
+  wcFooterSummaryEn
+  wcFooterSummaryAr
+`;
+
+const WP_PAGES_QUERY_CORE = /* GraphQL */ `
+  query WhiteCubesPagesCore {
     pages(first: 100, where: { status: PUBLISH }) {
       nodes {
-        id
-        databaseId
-        slug
-        uri
-        title
-        content
-        excerpt
-        modified
-        status
-        featuredImage {
-          node {
-            sourceUrl
-            altText
-          }
-        }
-        parent {
-          node {
-            slug
-          }
-        }
-        wcHeroEyebrowEn
-        wcHeroEyebrowAr
-        wcHeroTitleEn
-        wcHeroTitleAr
-        wcHeroSubtitleEn
-        wcHeroSubtitleAr
-        wcPillarsEn
-        wcPillarsAr
-        wcPhoneDisplay
-        wcWhatsappNumber
-        wcEmailAddress
-        wcOfficeAddressEn
-        wcOfficeAddressAr
-        wcServiceSummaryEn
-        wcServiceSummaryAr
-        wcServiceOrder
+        ${CORE_PAGE_FIELDS}
       }
     }
   }
 `;
+
+const WP_PAGES_QUERY_FULL = /* GraphQL */ `
+  query WhiteCubesPagesFull {
+    pages(first: 100, where: { status: PUBLISH }) {
+      nodes {
+        ${EXTENDED_PAGE_FIELDS}
+      }
+    }
+  }
+`;
+
+function parseLines(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
 
 function parsePillars(
   raw: string | string[] | null | undefined,
@@ -771,15 +995,28 @@ function parsePillars(
             .slice(0, 4)
             .map((entry, idx) => {
               if (typeof entry === "string") {
-                const [title, desc] = entry.split("::").map((s) => s.trim());
+                const parts = entry.split("::").map((s) => s.trim());
                 return {
-                  title: title || fallback[idx]?.title || "",
-                  description: desc || fallback[idx]?.description || "",
+                  badge:
+                    parts.length >= 3 ? parts[0] : fallback[idx]?.badge || "",
+                  title:
+                    parts.length >= 3
+                      ? parts[1]
+                      : parts[0] || fallback[idx]?.title || "",
+                  description:
+                    parts.length >= 3
+                      ? parts[2]
+                      : parts[1] || fallback[idx]?.description || "",
                 };
               }
               if (entry && typeof entry === "object") {
-                const obj = entry as { title?: string; description?: string };
+                const obj = entry as {
+                  badge?: string;
+                  title?: string;
+                  description?: string;
+                };
                 return {
+                  badge: obj.badge || fallback[idx]?.badge || "",
                   title: obj.title || fallback[idx]?.title || "",
                   description:
                     obj.description || fallback[idx]?.description || "",
@@ -790,12 +1027,12 @@ function parsePillars(
             .filter((item) => item.title);
         }
       } catch {
-        // Fall through to delimiter parsing
+        // Fall through to line/delimiter parsing
       }
     }
 
     entries = trimmed
-      .split(/\r?\n|\s*\|\s*/)
+      .split(/\r?\n|(?<!\|)\|(?!\|)/)
       .map((s) => s.trim())
       .filter(Boolean);
   }
@@ -803,18 +1040,104 @@ function parsePillars(
   if (entries.length === 0) return fallback;
 
   return entries.slice(0, 4).map((line, idx) => {
-    const [titlePart, descPart] = line.split("::").map((s) => s.trim());
+    const parts = line.split("::").map((s) => s.trim());
+    if (parts.length >= 3) {
+      return {
+        badge: parts[0] || fallback[idx]?.badge || "",
+        title: parts[1] || fallback[idx]?.title || "",
+        description: parts[2] || fallback[idx]?.description || "",
+      };
+    }
     return {
-      title: titlePart || fallback[idx]?.title || "",
-      description: descPart || fallback[idx]?.description || "",
+      badge: fallback[idx]?.badge || "",
+      title: parts[0] || fallback[idx]?.title || "",
+      description: parts[1] || fallback[idx]?.description || "",
     };
   });
+}
+
+function parseHeroSlides(
+  rawEn: string | null | undefined,
+  rawAr: string | null | undefined,
+  fallback: HeroSlideItem[]
+): HeroSlideItem[] {
+  const linesEn = parseLines(rawEn);
+  const linesAr = parseLines(rawAr);
+  if (linesEn.length === 0 && linesAr.length === 0) {
+    return fallback;
+  }
+
+  const count = Math.max(linesEn.length, linesAr.length, fallback.length);
+  const slides: HeroSlideItem[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const base = fallback[i] || fallback[0];
+    const enParts = (linesEn[i] || "").split("::").map((s) => s.trim());
+    const arParts = (linesAr[i] || "").split("::").map((s) => s.trim());
+
+    slides.push({
+      image: enParts[4] || arParts[4] || base.image,
+      tag: {
+        en: enParts[0] || base.tag.en,
+        ar: arParts[0] || base.tag.ar,
+      },
+      title: {
+        en: enParts[1] || base.title.en,
+        ar: arParts[1] || base.title.ar,
+      },
+      subtitle: {
+        en: enParts[2] || base.subtitle.en,
+        ar: arParts[2] || base.subtitle.ar,
+      },
+      hrefSlug: enParts[3] || arParts[3] || base.hrefSlug,
+    });
+  }
+
+  return slides;
+}
+
+function parseAccreditations(
+  rawEn: string | null | undefined,
+  rawAr: string | null | undefined,
+  fallback: AccreditationItem[]
+): AccreditationItem[] {
+  const linesEn = parseLines(rawEn);
+  const linesAr = parseLines(rawAr);
+  if (linesEn.length === 0 && linesAr.length === 0) {
+    return fallback;
+  }
+
+  const count = Math.max(linesEn.length, linesAr.length);
+  const items: AccreditationItem[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const base = fallback[i] || fallback[0];
+    const enParts = (linesEn[i] || "").split("::").map((s) => s.trim());
+    const arParts = (linesAr[i] || "").split("::").map((s) => s.trim());
+    const code = enParts[0] || arParts[0] || base.code;
+
+    items.push({
+      code,
+      title: {
+        en: enParts[1] || base.title.en,
+        ar: arParts[1] || base.title.ar,
+      },
+      detail: {
+        en: enParts[2] || base.detail.en,
+        ar: arParts[2] || base.detail.ar,
+      },
+    });
+  }
+
+  return items;
 }
 
 function stripHtmlParagraphs(html: string | null | undefined): string[] {
   if (!html) return [];
   const cleaned = html
     .replace(/<\/p>/gi, "\n")
+    .replace(/<\/h[1-6]>/gi, "\n")
+    .replace(/<\/li>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
@@ -832,6 +1155,21 @@ function normalizeWhatsappDigits(value: string): string {
   return value.replace(/[^0-9]/g, "");
 }
 
+const NON_SERVICE_SLUGS = new Set([
+  "home",
+  "front-page",
+  "homepage",
+  "about",
+  "about-us",
+  "services",
+  "our-services",
+  "accreditations",
+  "standards",
+  "governance",
+  "contact",
+  "contact-us",
+]);
+
 function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
   const bySlug = new Map<string, WpPageNode>();
   for (const node of wpNodes) {
@@ -844,19 +1182,33 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     bySlug.get("home") ||
     bySlug.get("front-page") ||
     bySlug.get("homepage") ||
+    wpNodes.find((n) => n.uri === "/" || n.uri === "/home/") ||
     wpNodes.find((n) => n.wcHeroTitleEn || n.wcHeroTitleAr);
 
   const contactNode = bySlug.get("contact") || bySlug.get("contact-us");
   const settingsNode = homeNode || contactNode || wpNodes[0];
 
+  const findSetting = (
+    pick: (n: WpPageNode) => string | null | undefined
+  ): string | undefined => {
+    if (homeNode && pick(homeNode)?.trim()) return pick(homeNode)?.trim();
+    if (contactNode && pick(contactNode)?.trim())
+      return pick(contactNode)?.trim();
+    for (const node of wpNodes) {
+      const val = pick(node)?.trim();
+      if (val) return val;
+    }
+    return undefined;
+  };
+
   const phoneDisplay =
-    settingsNode?.wcPhoneDisplay?.trim() || DEFAULT_SETTINGS.phoneDisplay;
+    findSetting((n) => n.wcPhoneDisplay) || DEFAULT_SETTINGS.phoneDisplay;
   const rawWhatsapp =
-    settingsNode?.wcWhatsappNumber?.trim() || DEFAULT_SETTINGS.whatsappNumber;
+    findSetting((n) => n.wcWhatsappNumber) || DEFAULT_SETTINGS.whatsappNumber;
   const whatsappNumber =
     normalizeWhatsappDigits(rawWhatsapp) || DEFAULT_SETTINGS.whatsappNumber;
   const emailAddress =
-    settingsNode?.wcEmailAddress?.trim() || DEFAULT_SETTINGS.emailAddress;
+    findSetting((n) => n.wcEmailAddress) || DEFAULT_SETTINGS.emailAddress;
 
   const settings: SiteSettings = {
     phoneDisplay,
@@ -867,51 +1219,123 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     emailHref: `mailto:${emailAddress}`,
     officeAddress: {
       en:
-        settingsNode?.wcOfficeAddressEn?.trim() ||
+        findSetting((n) => n.wcOfficeAddressEn) ||
         DEFAULT_SETTINGS.officeAddress.en,
       ar:
-        settingsNode?.wcOfficeAddressAr?.trim() ||
+        findSetting((n) => n.wcOfficeAddressAr) ||
         DEFAULT_SETTINGS.officeAddress.ar,
+    },
+    footerCtaEyebrow: {
+      en:
+        findSetting((n) => n.wcFooterCtaEyebrowEn) ||
+        DEFAULT_SETTINGS.footerCtaEyebrow.en,
+      ar:
+        findSetting((n) => n.wcFooterCtaEyebrowAr) ||
+        DEFAULT_SETTINGS.footerCtaEyebrow.ar,
+    },
+    footerCtaTitle: {
+      en:
+        findSetting((n) => n.wcFooterCtaTitleEn) ||
+        DEFAULT_SETTINGS.footerCtaTitle.en,
+      ar:
+        findSetting((n) => n.wcFooterCtaTitleAr) ||
+        DEFAULT_SETTINGS.footerCtaTitle.ar,
+    },
+    footerSummary: {
+      en:
+        findSetting((n) => n.wcFooterSummaryEn) ||
+        DEFAULT_SETTINGS.footerSummary.en,
+      ar:
+        findSetting((n) => n.wcFooterSummaryAr) ||
+        DEFAULT_SETTINGS.footerSummary.ar,
     },
   };
 
+  const pillarsHeadingPartsEn = (homeNode?.wcPillarsHeadingEn || "")
+    .split("::")
+    .map((s) => s.trim());
+  const pillarsHeadingPartsAr = (homeNode?.wcPillarsHeadingAr || "")
+    .split("::")
+    .map((s) => s.trim());
+
   const home: HomeContent = {
     heroEyebrow: {
-      en:
-        homeNode?.wcHeroEyebrowEn?.trim() || DEFAULT_HOME.heroEyebrow.en,
-      ar:
-        homeNode?.wcHeroEyebrowAr?.trim() || DEFAULT_HOME.heroEyebrow.ar,
+      en: homeNode?.wcHeroEyebrowEn?.trim() || DEFAULT_HOME.heroEyebrow.en,
+      ar: homeNode?.wcHeroEyebrowAr?.trim() || DEFAULT_HOME.heroEyebrow.ar,
     },
     heroTitle: {
       en: homeNode?.wcHeroTitleEn?.trim() || DEFAULT_HOME.heroTitle.en,
       ar: homeNode?.wcHeroTitleAr?.trim() || DEFAULT_HOME.heroTitle.ar,
     },
     heroSubtitle: {
+      en: homeNode?.wcHeroSubtitleEn?.trim() || DEFAULT_HOME.heroSubtitle.en,
+      ar: homeNode?.wcHeroSubtitleAr?.trim() || DEFAULT_HOME.heroSubtitle.ar,
+    },
+    pillarsEyebrow: {
       en:
-        homeNode?.wcHeroSubtitleEn?.trim() || DEFAULT_HOME.heroSubtitle.en,
+        (pillarsHeadingPartsEn.length > 1 ? pillarsHeadingPartsEn[0] : "") ||
+        DEFAULT_HOME.pillarsEyebrow.en,
       ar:
-        homeNode?.wcHeroSubtitleAr?.trim() || DEFAULT_HOME.heroSubtitle.ar,
+        (pillarsHeadingPartsAr.length > 1 ? pillarsHeadingPartsAr[0] : "") ||
+        DEFAULT_HOME.pillarsEyebrow.ar,
+    },
+    pillarsHeading: {
+      en:
+        (pillarsHeadingPartsEn.length > 1
+          ? pillarsHeadingPartsEn[1]
+          : pillarsHeadingPartsEn[0]) || DEFAULT_HOME.pillarsHeading.en,
+      ar:
+        (pillarsHeadingPartsAr.length > 1
+          ? pillarsHeadingPartsAr[1]
+          : pillarsHeadingPartsAr[0]) || DEFAULT_HOME.pillarsHeading.ar,
     },
     pillars: {
       en: parsePillars(homeNode?.wcPillarsEn, DEFAULT_HOME.pillars.en),
       ar: parsePillars(homeNode?.wcPillarsAr, DEFAULT_HOME.pillars.ar),
     },
+    slides: parseHeroSlides(
+      homeNode?.wcHeroSlidesEn,
+      homeNode?.wcHeroSlidesAr,
+      DEFAULT_SLIDES
+    ),
   };
 
-  const services: ServiceItem[] = DEFAULT_SERVICES.map((baseService) => {
-    const matched =
-      bySlug.get(baseService.slug) ||
-      (baseService.wpSlug ? bySlug.get(baseService.wpSlug) : undefined);
+  const mergeServiceNode = (
+    baseService: ServiceItem,
+    matched: WpPageNode
+  ): ServiceItem => {
+    const wpParagraphsEn = stripHtmlParagraphs(matched.content);
+    const wpParagraphsAr = parseLines(matched.wcBodyAr);
+    const deliverablesEn = parseLines(matched.wcServiceDeliverablesEn);
+    const deliverablesAr = parseLines(matched.wcServiceDeliverablesAr);
+    const useCasesEn = parseLines(matched.wcServiceUseCasesEn);
+    const useCasesAr = parseLines(matched.wcServiceUseCasesAr);
+    const docsEn = parseLines(matched.wcServiceDocsEn);
+    const docsAr = parseLines(matched.wcServiceDocsAr);
+    const standards = (matched.wcServiceStandards || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-    if (!matched) return baseService;
-
-    const wpParagraphs = stripHtmlParagraphs(matched.content);
     return {
       ...baseService,
       order:
         typeof matched.wcServiceOrder === "number" && matched.wcServiceOrder > 0
           ? matched.wcServiceOrder
           : baseService.order,
+      drawerPurpose:
+        matched.wcServiceDrawerPurpose?.trim() || baseService.drawerPurpose,
+      shortLabel: {
+        en:
+          matched.wcServiceShortLabelEn?.trim() ||
+          matched.wcHeroTitleEn?.trim() ||
+          matched.title ||
+          baseService.shortLabel.en,
+        ar:
+          matched.wcServiceShortLabelAr?.trim() ||
+          matched.wcHeroTitleAr?.trim() ||
+          baseService.shortLabel.ar,
+      },
       title: {
         en: matched.wcHeroTitleEn?.trim() || matched.title || baseService.title.en,
         ar: matched.wcHeroTitleAr?.trim() || baseService.title.ar,
@@ -927,67 +1351,70 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
           baseService.summary.ar,
       },
       body: {
-        en: wpParagraphs.length > 0 ? wpParagraphs : baseService.body.en,
-        ar: baseService.body.ar,
+        en: wpParagraphsEn.length > 0 ? wpParagraphsEn : baseService.body.en,
+        ar: wpParagraphsAr.length > 0 ? wpParagraphsAr : baseService.body.ar,
       },
+      deliverables: {
+        en:
+          deliverablesEn.length > 0 ? deliverablesEn : baseService.deliverables.en,
+        ar:
+          deliverablesAr.length > 0 ? deliverablesAr : baseService.deliverables.ar,
+      },
+      useCases: {
+        en: useCasesEn.length > 0 ? useCasesEn : baseService.useCases.en,
+        ar: useCasesAr.length > 0 ? useCasesAr : baseService.useCases.ar,
+      },
+      requiredDocuments: {
+        en: docsEn.length > 0 ? docsEn : baseService.requiredDocuments.en,
+        ar: docsAr.length > 0 ? docsAr : baseService.requiredDocuments.ar,
+      },
+      standards: standards.length > 0 ? standards : baseService.standards,
       image:
         matched.featuredImage?.node?.sourceUrl?.trim() || baseService.image,
       modified: matched.modified || undefined,
     };
+  };
+
+  const services: ServiceItem[] = DEFAULT_SERVICES.map((baseService) => {
+    const matched =
+      bySlug.get(baseService.slug) ||
+      (baseService.wpSlug ? bySlug.get(baseService.wpSlug) : undefined);
+
+    return matched ? mergeServiceNode(baseService, matched) : baseService;
   });
 
-  // Also append any additional WordPress service child pages published under /services/
+  // Append any additional WordPress service child pages published under /services/
   for (const node of wpNodes) {
+    const slugLower = node.slug?.toLowerCase();
+    if (!slugLower || NON_SERVICE_SLUGS.has(slugLower)) continue;
+
     const parentSlug = node.parent?.node?.slug?.toLowerCase();
     const isServiceChild =
       parentSlug === "services" ||
       (typeof node.wcServiceOrder === "number" && node.wcServiceOrder > 0);
     const alreadyMapped = services.some(
-      (s) => s.slug === node.slug.toLowerCase() || s.wpSlug === node.slug.toLowerCase()
+      (s) => s.slug === slugLower || s.wpSlug === slugLower
     );
-    if (isServiceChild && !alreadyMapped && node.slug) {
-      const wpParagraphs = stripHtmlParagraphs(node.content);
-      services.push({
-        slug: node.slug.toLowerCase(),
-        wpSlug: node.slug.toLowerCase(),
-        order: node.wcServiceOrder ?? services.length + 1,
-        code: String(node.wcServiceOrder ?? services.length + 1).padStart(
-          2,
-          "0"
-        ),
-        drawerPurpose: DEFAULT_SERVICES[0].drawerPurpose,
+
+    if (isServiceChild && !alreadyMapped) {
+      const orderNum = node.wcServiceOrder ?? services.length + 1;
+      const baseTemplate: ServiceItem = {
+        ...DEFAULT_SERVICES[0],
+        slug: slugLower,
+        wpSlug: slugLower,
+        order: orderNum,
+        code: String(orderNum).padStart(2, "0"),
         shortLabel: {
-          en: node.wcHeroTitleEn?.trim() || node.title || node.slug,
-          ar: node.wcHeroTitleAr?.trim() || node.title || node.slug,
+          en: node.title || slugLower,
+          ar: node.wcHeroTitleAr?.trim() || node.title || slugLower,
         },
         title: {
-          en: node.wcHeroTitleEn?.trim() || node.title || node.slug,
-          ar: node.wcHeroTitleAr?.trim() || node.title || node.slug,
+          en: node.title || slugLower,
+          ar: node.wcHeroTitleAr?.trim() || node.title || slugLower,
         },
-        summary: {
-          en:
-            node.wcServiceSummaryEn?.trim() ||
-            node.wcHeroSubtitleEn?.trim() ||
-            stripHtmlParagraphs(node.excerpt)[0] ||
-            DEFAULT_SERVICES[0].summary.en,
-          ar:
-            node.wcServiceSummaryAr?.trim() ||
-            node.wcHeroSubtitleAr?.trim() ||
-            DEFAULT_SERVICES[0].summary.ar,
-        },
-        body: {
-          en: wpParagraphs.length > 0 ? wpParagraphs : DEFAULT_SERVICES[0].body.en,
-          ar: DEFAULT_SERVICES[0].body.ar,
-        },
-        deliverables: DEFAULT_SERVICES[0].deliverables,
-        useCases: DEFAULT_SERVICES[0].useCases,
-        requiredDocuments: DEFAULT_SERVICES[0].requiredDocuments,
-        standards: ["RICS", "IVSC"],
-        image:
-          node.featuredImage?.node?.sourceUrl?.trim() ||
-          "/images/hero-commercial.png",
-        modified: node.modified || undefined,
-      });
+        image: "/images/hero-commercial.jpg",
+      };
+      services.push(mergeServiceNode(baseTemplate, node));
     }
   }
 
@@ -1001,7 +1428,9 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     const node = aliases.map((alias) => bySlug.get(alias)).find(Boolean);
     if (!node) return base;
 
-    const wpParagraphs = stripHtmlParagraphs(node.content);
+    const wpParagraphsEn = stripHtmlParagraphs(node.content);
+    const wpParagraphsAr = parseLines(node.wcBodyAr);
+
     return {
       ...base,
       wpSlug: node.slug,
@@ -1019,21 +1448,45 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
       },
       sections: {
         en:
-          wpParagraphs.length > 0
-            ? [{ heading: node.title || base.title.en, paragraphs: wpParagraphs }]
+          wpParagraphsEn.length > 0
+            ? [{ heading: node.title || base.title.en, paragraphs: wpParagraphsEn }]
             : base.sections.en,
-        ar: base.sections.ar,
+        ar:
+          wpParagraphsAr.length > 0
+            ? [
+                {
+                  heading:
+                    node.wcHeroTitleAr?.trim() || base.sections.ar[0]?.heading || base.title.ar,
+                  paragraphs: wpParagraphsAr,
+                },
+              ]
+            : base.sections.ar,
       },
       rawHtml: node.content,
       modified: node.modified || undefined,
     };
   };
 
+  const accreditationsNode =
+    bySlug.get("accreditations") ||
+    bySlug.get("standards") ||
+    bySlug.get("governance");
+
+  const accreditations = parseAccreditations(
+    accreditationsNode?.wcAccreditationsEn,
+    accreditationsNode?.wcAccreditationsAr,
+    DEFAULT_ACCREDITATIONS
+  );
+
+  // Guard against empty settingsNode unused warning if all overrides matched
+  void settingsNode;
+
   return {
     source: wpNodes.length > 0 ? "wordpress" : "fallback",
     settings,
     home,
     services,
+    accreditations,
     pages: {
       about: mergeStaticPage("about", ["about", "about-us"]),
       services: mergeStaticPage("services", ["services", "our-services"]),
@@ -1048,7 +1501,10 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
   };
 }
 
-async function fetchWordPressPages(): Promise<WpPageNode[]> {
+async function executeGraphqlQuery(query: string): Promise<{
+  nodes: WpPageNode[] | null;
+  hasFieldError: boolean;
+}> {
   try {
     const response = await fetch(WORDPRESS_API_URL, {
       method: "POST",
@@ -1056,12 +1512,13 @@ async function fetchWordPressPages(): Promise<WpPageNode[]> {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ query: WP_PAGES_QUERY }),
-      signal: AbortSignal.timeout(4500),
+      body: JSON.stringify({ query }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
     });
 
     if (!response.ok) {
-      return [];
+      return { nodes: null, hasFieldError: false };
     }
 
     const payload = (await response.json()) as {
@@ -1069,14 +1526,40 @@ async function fetchWordPressPages(): Promise<WpPageNode[]> {
       errors?: Array<{ message: string }>;
     };
 
+    const hasFieldError = Boolean(
+      payload.errors?.some((err) =>
+        err.message?.includes("Cannot query field")
+      )
+    );
+
     if (!payload.data?.pages?.nodes) {
-      return [];
+      return { nodes: null, hasFieldError };
     }
 
-    return payload.data.pages.nodes.filter(Boolean);
+    return {
+      nodes: payload.data.pages.nodes.filter(Boolean),
+      hasFieldError,
+    };
   } catch {
-    return [];
+    return { nodes: null, hasFieldError: false };
   }
+}
+
+async function fetchWordPressPages(): Promise<WpPageNode[]> {
+  const fullResult = await executeGraphqlQuery(WP_PAGES_QUERY_FULL);
+  if (fullResult.nodes) {
+    return fullResult.nodes;
+  }
+
+  // Fallback to the core 16-field query if extended mu-plugin fields are not yet deployed
+  if (fullResult.hasFieldError) {
+    const coreResult = await executeGraphqlQuery(WP_PAGES_QUERY_CORE);
+    if (coreResult.nodes) {
+      return coreResult.nodes;
+    }
+  }
+
+  return [];
 }
 
 export const getCmsSnapshot = unstable_cache(

@@ -7,6 +7,8 @@ import { BookValuationButton } from "@/components/ValuationDrawer";
 import { getCmsSnapshot } from "@/lib/cms";
 import { buildAlternatesMetadata, isValidLocale, type Locale } from "@/lib/i18n";
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: {
@@ -24,45 +26,6 @@ export async function generateMetadata({
   };
 }
 
-const FRAMEWORKS = [
-  {
-    code: "RICS",
-    titleEn: "RICS Valuation — Global Standards (Red Book)",
-    titleAr: "معايير التقييم العالمية للمعهد الملكي للمساحين القانونيين (RICS)",
-    detailEn:
-      "Every real estate and asset valuation adheres to RICS Red Book mandatory ethics, conflict-of-interest checks, basis of value definitions, and peer-review sign-off protocols.",
-    detailAr:
-      "يلتزم كل تقييم عقاري وأصولي بأخلاقيات الكتاب الأحمر (Red Book) وفحص تعارض المصالح وتحديد أساس القيمة وبروتوكولات المراجعة الفنية المعتمدة.",
-  },
-  {
-    code: "DLD",
-    titleEn: "Dubai Land Department (DLD) Benchmarks",
-    titleAr: "مؤشرات ومعايير دائرة الأراضي والأملاك في دبي (DLD)",
-    detailEn:
-      "Valuations are calibrated using verified Dubai transaction registries, master-community title records, and DLD Golden Visa & regulatory valuation thresholds.",
-    detailAr:
-      "تستند التقييمات إلى سجلات الصفقات الموثقة في دبي وسندات الملكية المعتمدة ومتطلبات التقييم التنظيمية بما في ذلك الإقامة الذهبية.",
-  },
-  {
-    code: "RERA",
-    titleEn: "Real Estate Regulatory Agency (RERA)",
-    titleAr: "مؤسسة التنظيم العقاري (RERA)",
-    detailEn:
-      "Rental index benchmarking, escrow project monitoring alignment, and jointly owned property (JOP) valuation compliance across regulated Dubai developments.",
-    detailAr:
-      "تطبيق مؤشرات الإيجار المعتمدة ومواءمة متطلبات حسابات الضمان والملكية المشتركة عبر المشاريع العقارية المنظمة في دبي.",
-  },
-  {
-    code: "IVSC",
-    titleEn: "International Valuation Standards (IVS)",
-    titleAr: "معايير التقييم الدولية (IVSC)",
-    detailEn:
-      "Full compliance with IVS 100–500 across real property, plant & equipment (IVS 300), and business & intangible asset engagements (IVS 200 / 210) for IFRS 13 and IAS 36.",
-    detailAr:
-      "امتثال كامل لمعايير التقييم الدولية عبر العقارات والمصانع والمعدات والأعمال والأصول غير الملموسة لأغراض المعايير المحاسبية الدولية IFRS.",
-  },
-] as const;
-
 export default async function AccreditationsPage({
   params,
 }: {
@@ -78,6 +41,7 @@ export default async function AccreditationsPage({
   const snapshot = await getCmsSnapshot();
   const page = snapshot.pages.accreditations;
   const sections = page.sections[locale];
+  const frameworks = snapshot.accreditations;
 
   return (
     <>
@@ -92,8 +56,8 @@ export default async function AccreditationsPage({
       <section className="bg-[#FFFFFF] py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {FRAMEWORKS.map((item, idx) => (
-              <Reveal key={item.code} delayMs={idx * 60}>
+            {frameworks.map((item, idx) => (
+              <Reveal key={`${item.code}-${idx}`} delayMs={idx * 60}>
                 <div
                   className={`h-full rounded-2xl p-8 lg:p-10 border ${
                     idx === 1
@@ -119,14 +83,14 @@ export default async function AccreditationsPage({
                       idx === 1 ? "text-white" : "text-[#13285B]"
                     }`}
                   >
-                    {isAr ? item.titleAr : item.titleEn}
+                    {item.title[locale]}
                   </h2>
                   <p
                     className={`mt-3 text-sm leading-relaxed ${
                       idx === 1 ? "text-slate-300" : "text-slate-600"
                     }`}
                   >
-                    {isAr ? item.detailAr : item.detailEn}
+                    {item.detail[locale]}
                   </p>
                 </div>
               </Reveal>
