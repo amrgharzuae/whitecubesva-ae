@@ -374,7 +374,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     wpSlug: "residential-commercial-real-estate-valuation",
     order: 1,
     code: "01",
-    drawerPurpose: "RICS Commercial & Residential Valuation",
+    drawerPurpose: "Residential & Commercial Real Estate",
     shortLabel: {
       en: "Real Estate Valuation",
       ar: "تقييم العقارات",
@@ -445,7 +445,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     wpSlug: "bank-mortgage-valuations",
     order: 2,
     code: "02",
-    drawerPurpose: "Bank Financing / Mortgage",
+    drawerPurpose: "Bank & Mortgage Collateral",
     shortLabel: {
       en: "Bank & Mortgage Appraisals",
       ar: "تقييمات البنوك والتمويل",
@@ -516,7 +516,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     wpSlug: "plant-machinery-valuation",
     order: 3,
     code: "03",
-    drawerPurpose: "Plant, Machinery & Business Valuation",
+    drawerPurpose: "Plant & Machinery",
     shortLabel: {
       en: "Plant & Machinery Valuation",
       ar: "تقييم المصانع والآلات",
@@ -587,7 +587,7 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     wpSlug: "business-intangible-asset-valuation",
     order: 4,
     code: "04",
-    drawerPurpose: "Plant, Machinery & Business Valuation",
+    drawerPurpose: "Business & Intangible Assets",
     shortLabel: {
       en: "Business & Intangible Assets",
       ar: "تقييم الأعمال والأصول غير الملموسة",

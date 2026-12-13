@@ -7,21 +7,27 @@ import {
   useEffect,
   useState,
 } from "react";
+import { pushLeadConversionEvent } from "@/lib/gtm";
 import type { Locale } from "@/lib/i18n";
 
 interface DrawerContextValue {
   isOpen: boolean;
+  selectedService: string;
   selectedPurpose: string;
+  setSelectedService: (service: string) => void;
   setSelectedPurpose: (purpose: string) => void;
-  openDrawer: (purpose?: string) => void;
+  openDrawer: (purposeOrService?: string) => void;
   closeDrawer: () => void;
 }
 
+const DEFAULT_SERVICE = "Residential & Commercial Real Estate";
 const DEFAULT_PURPOSE = "Selling / Buying Decision";
 
 const ValuationDrawerContext = createContext<DrawerContextValue>({
   isOpen: false,
+  selectedService: DEFAULT_SERVICE,
   selectedPurpose: DEFAULT_PURPOSE,
+  setSelectedService: () => {},
   setSelectedPurpose: () => {},
   openDrawer: () => {},
   closeDrawer: () => {},
@@ -31,11 +37,39 @@ export function useValuationDrawer() {
   return useContext(ValuationDrawerContext);
 }
 
+const SERVICES = [
+  {
+    value: "Residential & Commercial Real Estate",
+    en: "Residential & Commercial Real Estate",
+    ar: "العقارات السكنية والتجارية",
+  },
+  {
+    value: "Bank & Mortgage Collateral",
+    en: "Bank & Mortgage Collateral",
+    ar: "التمويل والضمانات البنكية",
+  },
+  {
+    value: "Plant & Machinery",
+    en: "Plant & Machinery",
+    ar: "المصانع والآلات والمعدات",
+  },
+  {
+    value: "Business & Intangible Assets",
+    en: "Business & Intangible Assets",
+    ar: "تقييم الأعمال والأصول غير الملموسة",
+  },
+  {
+    value: "RERA / DLD Advisory",
+    en: "RERA / DLD Advisory",
+    ar: "استشارات ريرا ودائرة الأراضي",
+  },
+] as const;
+
 const PURPOSES = [
   {
     value: "Selling / Buying Decision",
     en: "Selling / Buying Decision",
-    ar: "قرار بيع / شراء عقار",
+    ar: "قرار بيع / شراء",
   },
   {
     value: "Bank Financing / Mortgage",
@@ -43,19 +77,19 @@ const PURPOSES = [
     ar: "تمويل بنكي / رهن عقاري",
   },
   {
-    value: "RICS Commercial & Residential Valuation",
-    en: "RICS Commercial & Residential Valuation",
-    ar: "تقييم عقاري تجاري وسكني (RICS)",
+    value: "IFRS / Audit Reporting",
+    en: "IFRS / Audit Reporting",
+    ar: "التدقيق المالي ومعايير IFRS",
   },
   {
-    value: "Plant, Machinery & Business Valuation",
-    en: "Plant, Machinery & Business Valuation",
-    ar: "تقييم مصانع ومعدات وأعمال",
+    value: "Golden Visa / RERA / Legal",
+    en: "Golden Visa / RERA / Legal",
+    ar: "الإقامة الذهبية / ريرا / قانوني",
   },
   {
-    value: "RERA / DLD Advisory",
-    en: "RERA / DLD Advisory",
-    ar: "استشارات ريرا ودائرة الأراضي والأملاك",
+    value: "Insurance / Reinstatement",
+    en: "Insurance / Reinstatement",
+    ar: "التأمين وإعادة البناء",
   },
 ] as const;
 
@@ -70,6 +104,39 @@ const EMIRATES = [
   },
 ] as const;
 
+function mapPreset(hint?: string): { service: string; purpose: string } {
+  if (!hint) return { service: DEFAULT_SERVICE, purpose: DEFAULT_PURPOSE };
+  const lower = hint.toLowerCase();
+  if (lower.includes("bank") || lower.includes("mortgage")) {
+    return {
+      service: "Bank & Mortgage Collateral",
+      purpose: "Bank Financing / Mortgage",
+    };
+  }
+  if (lower.includes("plant") || lower.includes("machinery")) {
+    return {
+      service: "Plant & Machinery",
+      purpose: "IFRS / Audit Reporting",
+    };
+  }
+  if (lower.includes("business") || lower.includes("intangible")) {
+    return {
+      service: "Business & Intangible Assets",
+      purpose: "IFRS / Audit Reporting",
+    };
+  }
+  if (lower.includes("rera") || lower.includes("dld")) {
+    return {
+      service: "RERA / DLD Advisory",
+      purpose: "Golden Visa / RERA / Legal",
+    };
+  }
+  return {
+    service: "Residential & Commercial Real Estate",
+    purpose: "Selling / Buying Decision",
+  };
+}
+
 export function ValuationDrawerProvider({
   locale,
   children,
@@ -78,11 +145,14 @@ export function ValuationDrawerProvider({
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(DEFAULT_SERVICE);
   const [selectedPurpose, setSelectedPurpose] = useState(DEFAULT_PURPOSE);
 
-  const openDrawer = useCallback((purpose?: string) => {
-    if (purpose) {
-      setSelectedPurpose(purpose);
+  const openDrawer = useCallback((purposeOrService?: string) => {
+    if (purposeOrService) {
+      const preset = mapPreset(purposeOrService);
+      setSelectedService(preset.service);
+      setSelectedPurpose(preset.purpose);
     }
     setIsOpen(true);
   }, []);
@@ -110,7 +180,9 @@ export function ValuationDrawerProvider({
     <ValuationDrawerContext.Provider
       value={{
         isOpen,
+        selectedService,
         selectedPurpose,
+        setSelectedService,
         setSelectedPurpose,
         openDrawer,
         closeDrawer,
@@ -145,14 +217,23 @@ export function BookValuationButton({
 }
 
 function ValuationDrawer({ locale }: { locale: Locale }) {
-  const { isOpen, selectedPurpose, setSelectedPurpose, closeDrawer } =
-    useValuationDrawer();
+  const {
+    isOpen,
+    selectedService,
+    selectedPurpose,
+    setSelectedService,
+    setSelectedPurpose,
+    closeDrawer,
+  } = useValuationDrawer();
   const isAr = locale === "ar";
 
-  const [fullName, setFullName] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [emirate, setEmirate] = useState("Dubai");
-  const [notes, setNotes] = useState("");
+  const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // Honeypot
+
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -167,10 +248,15 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
     setSubmitError(null);
 
     const localErrors: Record<string, string> = {};
-    if (fullName.trim().length < 2) {
-      localErrors.fullName = isAr
+    if (name.trim().length < 2) {
+      localErrors.name = isAr
         ? "يرجى إدخال الاسم الكامل أو اسم المؤسسة."
         : "Please enter your full name or organization.";
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      localErrors.email = isAr
+        ? "يرجى إدخال بريد إلكتروني صحيح."
+        : "Please enter a valid email address.";
     }
     if (phone.replace(/[^0-9]/g, "").length < 7) {
       localErrors.phone = isAr
@@ -183,19 +269,23 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
       return;
     }
 
+    const source = "slide-over-drawer";
     setSubmitting(true);
     try {
-      const response = await fetch("/api/lead", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName: fullName.trim(),
+          name: name.trim(),
+          email: email.trim(),
           phone: phone.trim(),
+          service: selectedService,
           purpose: selectedPurpose,
           emirate,
-          propertyDetails: notes.trim() || undefined,
+          message: message.trim() || undefined,
           locale,
-          source: "slide-over-drawer",
+          source,
+          website,
         }),
       });
 
@@ -220,13 +310,25 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
         return;
       }
 
+      const refId = data.referenceId || "WC-CONFIRMED";
+
+      // Fire GTM conversion event strictly after confirmed 200 OK
+      pushLeadConversionEvent({
+        source,
+        service: selectedService,
+        purpose: selectedPurpose,
+        emirate,
+        locale,
+        referenceId: refId,
+      });
+
       setConfirmation({
-        referenceId: data.referenceId || "WC-CONFIRMED",
+        referenceId: refId,
         message:
           data.message ||
           (isAr
-            ? "تم استلام طلب التقييم بنجاح."
-            : "Your valuation request has been logged."),
+            ? "تم إرسال طلب التقييم بنجاح."
+            : "Your valuation inquiry has been sent."),
       });
     } catch {
       setSubmitError(
@@ -260,12 +362,9 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
         aria-modal="true"
         aria-label={isAr ? "حجز تقييم معتمد" : "Book a Certified Valuation"}
         className={`absolute inset-y-0 end-0 flex w-full max-w-lg flex-col bg-[#FFFFFF] shadow-2xl border-s border-slate-200 transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          isOpen
-            ? "translate-x-0"
-            : "translate-x-full rtl:-translate-x-full"
+          isOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
         }`}
       >
-        {/* Subtle Gold Hairline Accent */}
         <div className="h-[2px] w-full bg-[#C49A45]" />
 
         {/* Drawer Header */}
@@ -306,7 +405,7 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
             <div className="rounded-2xl border border-slate-200 bg-[#F7F8FA] p-7">
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#C49A45] border border-slate-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C49A45]" />
-                {isAr ? "تم التأكيد" : "Confirmed"}
+                {isAr ? "تم الإرسال" : "Sent"}
               </span>
               <h3 className="font-display mt-4 text-2xl font-semibold text-[#13285B]">
                 {isAr
@@ -334,9 +433,10 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => {
                     setConfirmation(null);
-                    setFullName("");
+                    setName("");
+                    setEmail("");
                     setPhone("");
-                    setNotes("");
+                    setMessage("");
                   }}
                   className="rounded-full bg-[#13285B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f204a] transition-colors cursor-pointer"
                 >
@@ -352,7 +452,30 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {/* Hidden Honeypot Anti-Spam Field */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  width: "1px",
+                  height: "1px",
+                  overflow: "hidden",
+                }}
+              >
+                <label htmlFor="drawer-website">Website</label>
+                <input
+                  id="drawer-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <p className="text-sm text-slate-600 leading-relaxed">
                 {isAr
                   ? "شاركنا تفاصيل الأصل والغرض من التقييم ليقوم مستشار التقييم المعتمد بالتواصل معك بخطة العمل والمدة الزمنية."
@@ -362,7 +485,7 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
               <div>
                 <label
                   htmlFor="drawer-full-name"
-                  className="block text-xs font-semibold text-[#13285B] mb-2"
+                  className="block text-xs font-semibold text-[#13285B] mb-1.5"
                 >
                   {isAr
                     ? "الاسم الكامل / المؤسسة *"
@@ -370,58 +493,88 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
                 </label>
                 <input
                   id="drawer-full-name"
+                  name="name"
                   type="text"
                   required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder={
                     isAr ? "الاسم أو اسم الشركة" : "e.g. Tariq Al Mansoori"
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none"
                 />
-                {errors.fullName && (
-                  <p className="mt-1.5 text-xs text-red-600">{errors.fullName}</p>
+                {errors.name && (
+                  <p className="mt-1 text-xs text-red-600">{errors.name}</p>
                 )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="drawer-email"
+                    className="block text-xs font-semibold text-[#13285B] mb-1.5"
+                  >
+                    {isAr ? "البريد الإلكتروني *" : "Email Address *"}
+                  </label>
+                  <input
+                    id="drawer-email"
+                    name="email"
+                    type="email"
+                    dir="ltr"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.ae"
+                    className={`w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none ${
+                      isAr ? "text-right" : "text-left"
+                    }`}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="drawer-phone"
+                    className="block text-xs font-semibold text-[#13285B] mb-1.5"
+                  >
+                    {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp *"}
+                  </label>
+                  <input
+                    id="drawer-phone"
+                    name="phone"
+                    type="tel"
+                    dir="ltr"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+971 54 299 2261"
+                    className={`w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none ${
+                      isAr ? "text-right" : "text-left"
+                    }`}
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+                  )}
+                </div>
               </div>
 
               <div>
                 <label
-                  htmlFor="drawer-phone"
-                  className="block text-xs font-semibold text-[#13285B] mb-2"
+                  htmlFor="drawer-service"
+                  className="block text-xs font-semibold text-[#13285B] mb-1.5"
                 >
-                  {isAr ? "رقم الهاتف / واتساب *" : "Phone / WhatsApp *"}
-                </label>
-                <input
-                  id="drawer-phone"
-                  type="tel"
-                  dir="ltr"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+971 54 299 2261"
-                  className={`w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none ${
-                    isAr ? "text-right" : "text-left"
-                  }`}
-                />
-                {errors.phone && (
-                  <p className="mt-1.5 text-xs text-red-600">{errors.phone}</p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="drawer-purpose"
-                  className="block text-xs font-semibold text-[#13285B] mb-2"
-                >
-                  {isAr ? "نوع خدمة التقييم" : "Service Type"}
+                  {isAr ? "الخدمة / نوع الأصل" : "Service / Asset Type"}
                 </label>
                 <select
-                  id="drawer-purpose"
-                  value={selectedPurpose}
-                  onChange={(e) => setSelectedPurpose(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm text-[#13285B] focus:border-[#C49A45] focus:bg-white focus:outline-none"
+                  id="drawer-service"
+                  name="service"
+                  value={selectedService}
+                  onChange={(e) => setSelectedService(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] focus:border-[#C49A45] focus:bg-white focus:outline-none"
                 >
-                  {PURPOSES.map((item) => (
+                  {SERVICES.map((item) => (
                     <option key={item.value} value={item.value}>
                       {isAr ? item.ar : item.en}
                     </option>
@@ -429,47 +582,73 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
                 </select>
               </div>
 
-              <div>
-                <label
-                  htmlFor="drawer-emirate"
-                  className="block text-xs font-semibold text-[#13285B] mb-2"
-                >
-                  {isAr ? "الإمارة" : "Emirate"}
-                </label>
-                <select
-                  id="drawer-emirate"
-                  value={emirate}
-                  onChange={(e) => setEmirate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm text-[#13285B] focus:border-[#C49A45] focus:bg-white focus:outline-none"
-                >
-                  {EMIRATES.map((item) => (
-                    <option key={item.value} value={item.value}>
-                      {isAr ? item.ar : item.en}
-                    </option>
-                  ))}
-                </select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="drawer-purpose"
+                    className="block text-xs font-semibold text-[#13285B] mb-1.5"
+                  >
+                    {isAr ? "الغرض من التقييم" : "Purpose of Valuation"}
+                  </label>
+                  <select
+                    id="drawer-purpose"
+                    name="purpose"
+                    value={selectedPurpose}
+                    onChange={(e) => setSelectedPurpose(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] focus:border-[#C49A45] focus:bg-white focus:outline-none"
+                  >
+                    {PURPOSES.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {isAr ? item.ar : item.en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="drawer-emirate"
+                    className="block text-xs font-semibold text-[#13285B] mb-1.5"
+                  >
+                    {isAr ? "الموقع / الإمارة" : "Location / Emirate"}
+                  </label>
+                  <select
+                    id="drawer-emirate"
+                    name="emirate"
+                    value={emirate}
+                    onChange={(e) => setEmirate(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] focus:border-[#C49A45] focus:bg-white focus:outline-none"
+                  >
+                    {EMIRATES.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {isAr ? item.ar : item.en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="drawer-notes"
-                  className="block text-xs font-semibold text-[#13285B] mb-2"
+                  className="block text-xs font-semibold text-[#13285B] mb-1.5"
                 >
                   {isAr
-                    ? "ملاحظات أو موقع العقار (اختياري)"
-                    : "Asset Notes & District (Optional)"}
+                    ? "تفاصيل الأصل أو الرسالة (اختياري)"
+                    : "Message / Asset Details (Optional)"}
                 </label>
                 <textarea
                   id="drawer-notes"
+                  name="message"
                   rows={3}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder={
                     isAr
                       ? "المنطقة، نوع العقار أو المصنع، والبنك المستفيد..."
                       : "Community, asset size, or lending institution..."
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-3 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -490,7 +669,7 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
                 {submitting
                   ? isAr
                     ? "جاري الإرسال..."
-                    : "Submitting..."
+                    : "Sending Inquiry..."
                   : isAr
                   ? "تأكيد طلب التقييم"
                   : "Submit Valuation Request"}
