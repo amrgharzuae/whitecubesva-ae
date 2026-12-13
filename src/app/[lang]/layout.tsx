@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  DM_Sans,
-  IBM_Plex_Sans_Arabic,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,23 +13,66 @@ import {
   SITE_URL,
 } from "@/lib/i18n";
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
+  src: "../../fonts/cormorant-garamond-latin-500-700.woff2",
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  style: "normal",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+  src: "../../fonts/dm-sans-latin-400-700.woff2",
   variable: "--font-dm-sans",
-  subsets: ["latin"],
+  weight: "400 700",
+  style: "normal",
   display: "swap",
 });
 
-const ibmArabic = IBM_Plex_Sans_Arabic({
+const ibmArabic = localFont({
+  src: [
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-arabic-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-latin-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-arabic-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-latin-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-arabic-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-latin-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-arabic-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../fonts/ibm-plex-sans-arabic-latin-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-ibm-arabic",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
