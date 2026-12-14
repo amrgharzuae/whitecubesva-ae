@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CubeMarker } from "@/components/BrandMark";
+import { CubeMarker, PhoneIcon, WhatsAppIcon } from "@/components/BrandMark";
 import { PageHeader } from "@/components/PageHeader";
 import { QuickValuationForm } from "@/components/QuickValuationForm";
 import { Reveal } from "@/components/Reveal";
@@ -104,23 +104,38 @@ export default async function ContactPage({
 
                     <div>
                       <span className="block text-xs uppercase text-slate-400">
-                        {isAr ? "المقر" : "UAE Office"}
+                        {isAr ? "مكتب دبي" : "Dubai Office"}
                       </span>
                       <p className="mt-1 text-sm text-slate-200 leading-relaxed">
                         {settings.officeAddress[locale]}
                       </p>
                     </div>
 
-                    <div className="pt-2">
+                    <div>
+                      <span className="block text-xs uppercase text-slate-400">
+                        {isAr ? "مكتب أبوظبي" : "Abu Dhabi Office"}
+                      </span>
+                      <p className="mt-1 text-sm text-slate-200 leading-relaxed">
+                        {settings.abuDhabiOfficeAddress[locale]}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <a
+                        href={settings.phoneHref}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#13285B] hover:bg-[#F7F8FA] transition-colors"
+                      >
+                        <PhoneIcon className="h-4 w-4 text-[#C49A45]" />
+                        <span>{isAr ? "اتصل الآن" : "Call Now"}</span>
+                      </a>
                       <a
                         href={settings.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#13285B] hover:bg-[#F7F8FA] transition-colors"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-5 py-3 text-sm font-semibold text-white hover:border-[#C49A45] transition-colors"
                       >
-                        {isAr
-                          ? "تواصل فوري عبر واتساب"
-                          : "Open Instant WhatsApp Chat"}
+                        <WhatsAppIcon className="h-4 w-4 text-[#C49A45]" />
+                        <span>{isAr ? "واتساب" : "WhatsApp"}</span>
                       </a>
                     </div>
                   </div>

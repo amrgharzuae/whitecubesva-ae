@@ -95,15 +95,15 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: {
       default: isAr
-        ? "وايت كيوبس للتقييم والاستشارات | تقييمات عقارية وأصول معتمدة في الإمارات"
-        : "White Cubes Valuation & Advisory | Certified RICS & Bank-Approved Valuations UAE",
+        ? "وايت كيوبس للتقييم والاستشارات | تقييم العقارات والمصانع والآلات في دبي وأبوظبي"
+        : "White Cubes Valuation & Advisory | Real Estate & Plant Machinery Valuations",
       template: isAr
         ? "%s | وايت كيوبس للتقييم والاستشارات"
         : "%s | White Cubes Valuation & Advisory",
     },
     description: isAr
-      ? "خدمات تقييم عقاري وأصول معتمدة وفق معايير RICS والبنوك في دبي والإمارات العربية المتحدة."
-      : "Independent RICS-regulated and UAE bank-approved real estate, mortgage, plant & machinery, and business valuations across Dubai and the UAE.",
+      ? "خدمات تقييم عقاري وتقييم المصانع والآلات والمعدات وفق معايير DLD وADREC في دبي وأبوظبي."
+      : "Independent Real Estate and Plant & Machinery valuation advisory aligned with DLD (Dubai) and ADREC (Abu Dhabi).",
     alternates: buildAlternatesMetadata("", locale),
     openGraph: {
       type: "website",

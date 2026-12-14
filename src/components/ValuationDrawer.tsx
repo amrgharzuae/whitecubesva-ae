@@ -20,7 +20,7 @@ interface DrawerContextValue {
   closeDrawer: () => void;
 }
 
-const DEFAULT_SERVICE = "Residential & Commercial Real Estate";
+const DEFAULT_SERVICE = "Real Estate Valuation";
 const DEFAULT_PURPOSE = "Selling / Buying Decision";
 
 const ValuationDrawerContext = createContext<DrawerContextValue>({
@@ -39,29 +39,19 @@ export function useValuationDrawer() {
 
 const SERVICES = [
   {
-    value: "Residential & Commercial Real Estate",
-    en: "Residential & Commercial Real Estate",
-    ar: "العقارات السكنية والتجارية",
+    value: "Real Estate Valuation",
+    en: "Real Estate Valuation",
+    ar: "تقييم العقارات السكنية والتجارية",
   },
   {
-    value: "Bank & Mortgage Collateral",
-    en: "Bank & Mortgage Collateral",
-    ar: "التمويل والضمانات البنكية",
+    value: "Plant & Machinery Valuation",
+    en: "Plant & Machinery Valuation",
+    ar: "تقييم المصانع والآلات والمعدات",
   },
   {
-    value: "Plant & Machinery",
-    en: "Plant & Machinery",
-    ar: "المصانع والآلات والمعدات",
-  },
-  {
-    value: "Business & Intangible Assets",
-    en: "Business & Intangible Assets",
-    ar: "تقييم الأعمال والأصول غير الملموسة",
-  },
-  {
-    value: "RERA / DLD Advisory",
-    en: "RERA / DLD Advisory",
-    ar: "استشارات ريرا ودائرة الأراضي",
+    value: "DLD & ADREC Advisory",
+    en: "DLD & ADREC Advisory",
+    ar: "استشارات DLD وADREC",
   },
 ] as const;
 
@@ -72,67 +62,49 @@ const PURPOSES = [
     ar: "قرار بيع / شراء",
   },
   {
-    value: "Bank Financing / Mortgage",
-    en: "Bank Financing / Mortgage",
-    ar: "تمويل بنكي / رهن عقاري",
-  },
-  {
     value: "IFRS / Audit Reporting",
     en: "IFRS / Audit Reporting",
     ar: "التدقيق المالي ومعايير IFRS",
   },
   {
-    value: "Golden Visa / RERA / Legal",
-    en: "Golden Visa / RERA / Legal",
-    ar: "الإقامة الذهبية / ريرا / قانوني",
+    value: "Golden Visa / DLD / ADREC / Legal",
+    en: "Golden Visa / DLD / ADREC / Legal",
+    ar: "الإقامة الذهبية / DLD / ADREC / قانوني",
   },
   {
     value: "Insurance / Reinstatement",
     en: "Insurance / Reinstatement",
     ar: "التأمين وإعادة البناء",
   },
+  {
+    value: "Asset & Portfolio Valuation",
+    en: "Asset & Portfolio Valuation",
+    ar: "تقييم الأصول والمحافظ",
+  },
 ] as const;
 
 const EMIRATES = [
   { value: "Dubai", en: "Dubai", ar: "دبي" },
   { value: "Abu Dhabi", en: "Abu Dhabi", ar: "أبوظبي" },
-  { value: "Sharjah", en: "Sharjah", ar: "الشارقة" },
-  {
-    value: "Northern Emirates",
-    en: "Northern Emirates",
-    ar: "الإمارات الشمالية",
-  },
 ] as const;
 
 function mapPreset(hint?: string): { service: string; purpose: string } {
   if (!hint) return { service: DEFAULT_SERVICE, purpose: DEFAULT_PURPOSE };
   const lower = hint.toLowerCase();
-  if (lower.includes("bank") || lower.includes("mortgage")) {
-    return {
-      service: "Bank & Mortgage Collateral",
-      purpose: "Bank Financing / Mortgage",
-    };
-  }
   if (lower.includes("plant") || lower.includes("machinery")) {
     return {
-      service: "Plant & Machinery",
+      service: "Plant & Machinery Valuation",
       purpose: "IFRS / Audit Reporting",
     };
   }
-  if (lower.includes("business") || lower.includes("intangible")) {
+  if (lower.includes("dld") || lower.includes("adrec")) {
     return {
-      service: "Business & Intangible Assets",
-      purpose: "IFRS / Audit Reporting",
-    };
-  }
-  if (lower.includes("rera") || lower.includes("dld")) {
-    return {
-      service: "RERA / DLD Advisory",
-      purpose: "Golden Visa / RERA / Legal",
+      service: "DLD & ADREC Advisory",
+      purpose: "Golden Visa / DLD / ADREC / Legal",
     };
   }
   return {
-    service: "Residential & Commercial Real Estate",
+    service: "Real Estate Valuation",
     purpose: "Selling / Buying Decision",
   };
 }
@@ -478,8 +450,8 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
 
               <p className="text-sm text-slate-600 leading-relaxed">
                 {isAr
-                  ? "شاركنا تفاصيل الأصل والغرض من التقييم ليقوم مستشار التقييم المعتمد بالتواصل معك بخطة العمل والمدة الزمنية."
-                  : "Share your asset category and valuation purpose. A senior RICS-aligned advisor will respond with scope, fee, and turnaround."}
+                  ? "شاركنا تفاصيل العقار أو المعدات والغرض من التقييم ليقوم مستشار التقييم المختص بالتواصل معك بخطة العمل والمدة الزمنية."
+                  : "Share your real estate or machinery asset details and valuation purpose. A senior advisor will respond with scope, fee, and turnaround."}
               </p>
 
               <div>
@@ -645,8 +617,8 @@ function ValuationDrawer({ locale }: { locale: Locale }) {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={
                     isAr
-                      ? "المنطقة، نوع العقار أو المصنع، والبنك المستفيد..."
-                      : "Community, asset size, or lending institution..."
+                      ? "المنطقة، نوع العقار أو المصنع، والمساحة التقديرية..."
+                      : "Community, property or machinery type, and approximate size..."
                   }
                   className="w-full rounded-xl border border-slate-200 bg-[#F7F8FA] px-4 py-2.5 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:bg-white focus:outline-none"
                 />

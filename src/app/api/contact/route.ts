@@ -18,31 +18,21 @@ interface ContactPayload {
 }
 
 const VALID_SERVICES = new Set([
-  "Residential & Commercial Real Estate",
-  "Bank & Mortgage Collateral",
-  "Plant & Machinery",
-  "Business & Intangible Assets",
-  "RERA / DLD Advisory",
+  "Real Estate Valuation",
+  "Plant & Machinery Valuation",
+  "DLD & ADREC Advisory",
   "General Valuation Inquiry",
 ]);
 
 const VALID_PURPOSES = new Set([
   "Selling / Buying Decision",
-  "Bank Financing / Mortgage",
   "IFRS / Audit Reporting",
-  "Golden Visa / RERA / Legal",
+  "Golden Visa / DLD / ADREC / Legal",
   "Insurance / Reinstatement",
-  "RICS Commercial & Residential Valuation",
-  "Plant, Machinery & Business Valuation",
-  "RERA / DLD Advisory",
+  "Asset & Portfolio Valuation",
 ]);
 
-const VALID_EMIRATES = new Set([
-  "Dubai",
-  "Abu Dhabi",
-  "Sharjah",
-  "Northern Emirates",
-]);
+const VALID_EMIRATES = new Set(["Dubai", "Abu Dhabi"]);
 
 function cleanString(value: unknown, maxLength = 240): string {
   if (typeof value !== "string") return "";
@@ -95,7 +85,7 @@ export async function POST(request: NextRequest) {
   const email = cleanString(body.email, 160);
   const phone = cleanString(body.phone, 40);
   const service =
-    cleanString(body.service, 120) || "Residential & Commercial Real Estate";
+    cleanString(body.service, 120) || "Real Estate Valuation";
   const purpose = cleanString(body.purpose, 120) || "Selling / Buying Decision";
   const emirate = cleanString(body.emirate, 80);
   const message = cleanString(body.message ?? body.propertyDetails, 2000);

@@ -36,8 +36,10 @@ function wc_headless_field_definitions(): array {
 		array( 'wcPhoneDisplay', 'wc_phone_display', 'string', 'Phone Display (e.g. +971 54 299 2261)', 0, 'contact' ),
 		array( 'wcWhatsappNumber', 'wc_whatsapp_number', 'string', 'WhatsApp Digits (e.g. 971542992261)', 0, 'contact' ),
 		array( 'wcEmailAddress', 'wc_email_address', 'string', 'Email Address', 0, 'contact' ),
-		array( 'wcOfficeAddressEn', 'wc_office_address_en', 'string', 'Office Address (EN)', 2, 'contact' ),
-		array( 'wcOfficeAddressAr', 'wc_office_address_ar', 'string', 'Office Address (AR)', 2, 'contact' ),
+		array( 'wcOfficeAddressEn', 'wc_office_address_en', 'string', 'Dubai Office Address (EN)', 2, 'contact' ),
+		array( 'wcOfficeAddressAr', 'wc_office_address_ar', 'string', 'Dubai Office Address (AR)', 2, 'contact' ),
+		array( 'wcAbuDhabiAddressEn', 'wc_abu_dhabi_address_en', 'string', 'Abu Dhabi Office Address (EN)', 2, 'contact' ),
+		array( 'wcAbuDhabiAddressAr', 'wc_abu_dhabi_address_ar', 'string', 'Abu Dhabi Office Address (AR)', 2, 'contact' ),
 		array( 'wcFooterCtaEyebrowEn', 'wc_footer_cta_eyebrow_en', 'string', 'Footer CTA Eyebrow (EN)', 0, 'contact' ),
 		array( 'wcFooterCtaEyebrowAr', 'wc_footer_cta_eyebrow_ar', 'string', 'Footer CTA Eyebrow (AR)', 0, 'contact' ),
 		array( 'wcFooterCtaTitleEn', 'wc_footer_cta_title_en', 'string', 'Footer CTA Headline (EN)', 2, 'contact' ),
@@ -62,8 +64,8 @@ function wc_headless_field_definitions(): array {
 		array( 'wcServiceUseCasesAr', 'wc_service_use_cases_ar', 'string', 'Typical Use Cases AR (1 per line)', 4, 'service' ),
 		array( 'wcServiceDocsEn', 'wc_service_docs_en', 'string', 'Required Documents Checklist EN (1 per line)', 4, 'service' ),
 		array( 'wcServiceDocsAr', 'wc_service_docs_ar', 'string', 'Required Documents Checklist AR (1 per line)', 4, 'service' ),
-		array( 'wcServiceStandards', 'wc_service_standards', 'string', 'Standards Badges (comma-separated, e.g. RICS Red Book, IVSC, DLD / RERA)', 0, 'service' ),
-		array( 'wcServiceDrawerPurpose', 'wc_service_drawer_purpose', 'string', 'Booking Drawer Default Purpose (e.g. Bank Financing / Mortgage)', 0, 'service' ),
+		array( 'wcServiceStandards', 'wc_service_standards', 'string', 'Standards Badges (comma-separated, e.g. DLD, ADREC, IFRS)', 0, 'service' ),
+		array( 'wcServiceDrawerPurpose', 'wc_service_drawer_purpose', 'string', 'Booking Drawer Default Purpose (e.g. Real Estate Valuation)', 0, 'service' ),
 	);
 }
 

@@ -93,7 +93,7 @@ export function HeroSlider({
           className="inline-flex items-center gap-2 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#13285B] shadow-sm"
         >
           <CubeMarker className="w-1.5 h-1.5" />
-          <span>RICS • DLD • RERA • IVSC</span>
+          <span>DLD • ADREC</span>
         </div>
       </div>
 

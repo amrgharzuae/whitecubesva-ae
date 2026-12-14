@@ -14,29 +14,19 @@ interface QuickValuationFormProps {
 
 const SERVICES = [
   {
-    value: "Residential & Commercial Real Estate",
-    en: "Residential & Commercial Real Estate",
-    ar: "العقارات السكنية والتجارية",
+    value: "Real Estate Valuation",
+    en: "Real Estate Valuation",
+    ar: "تقييم العقارات السكنية والتجارية",
   },
   {
-    value: "Bank & Mortgage Collateral",
-    en: "Bank & Mortgage Collateral",
-    ar: "التمويل والضمانات البنكية",
+    value: "Plant & Machinery Valuation",
+    en: "Plant & Machinery Valuation",
+    ar: "تقييم المصانع والآلات والمعدات",
   },
   {
-    value: "Plant & Machinery",
-    en: "Plant & Machinery",
-    ar: "المصانع والآلات والمعدات",
-  },
-  {
-    value: "Business & Intangible Assets",
-    en: "Business & Intangible Assets",
-    ar: "تقييم الأعمال والأصول غير الملموسة",
-  },
-  {
-    value: "RERA / DLD Advisory",
-    en: "RERA / DLD Advisory",
-    ar: "استشارات ريرا ودائرة الأراضي",
+    value: "DLD & ADREC Advisory",
+    en: "DLD & ADREC Advisory",
+    ar: "استشارات DLD وADREC",
   },
 ] as const;
 
@@ -47,42 +37,36 @@ const PURPOSES = [
     ar: "قرار بيع / شراء",
   },
   {
-    value: "Bank Financing / Mortgage",
-    en: "Bank Financing / Mortgage",
-    ar: "تمويل بنكي / رهن عقاري",
-  },
-  {
     value: "IFRS / Audit Reporting",
     en: "IFRS / Audit Reporting",
     ar: "التدقيق المالي ومعايير IFRS",
   },
   {
-    value: "Golden Visa / RERA / Legal",
-    en: "Golden Visa / RERA / Legal",
-    ar: "الإقامة الذهبية / ريرا / قانوني",
+    value: "Golden Visa / DLD / ADREC / Legal",
+    en: "Golden Visa / DLD / ADREC / Legal",
+    ar: "الإقامة الذهبية / DLD / ADREC / قانوني",
   },
   {
     value: "Insurance / Reinstatement",
     en: "Insurance / Reinstatement",
     ar: "التأمين وإعادة البناء",
   },
+  {
+    value: "Asset & Portfolio Valuation",
+    en: "Asset & Portfolio Valuation",
+    ar: "تقييم الأصول والمحافظ",
+  },
 ] as const;
 
 const EMIRATES = [
   { value: "Dubai", en: "Dubai", ar: "دبي" },
   { value: "Abu Dhabi", en: "Abu Dhabi", ar: "أبوظبي" },
-  { value: "Sharjah", en: "Sharjah", ar: "الشارقة" },
-  {
-    value: "Northern Emirates",
-    en: "Northern Emirates",
-    ar: "الإمارات الشمالية",
-  },
 ] as const;
 
 export function QuickValuationForm({
   locale,
   variant = "full",
-  defaultService = "Residential & Commercial Real Estate",
+  defaultService = "Real Estate Valuation",
   defaultPurpose = "Selling / Buying Decision",
 }: QuickValuationFormProps) {
   const isAr = locale === "ar";
@@ -473,8 +457,8 @@ export function QuickValuationForm({
               onChange={(e) => setMessage(e.target.value)}
               placeholder={
                 isAr
-                  ? "المنطقة، المساحة التقديرية، أو البنك المستفيد..."
-                  : "District, approximate area, or lending bank..."
+                  ? "المنطقة، نوع العقار أو المعدات، والمساحة التقديرية..."
+                  : "District, property or machinery type, and approximate area..."
               }
               className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#13285B] placeholder:text-slate-400 focus:border-[#C49A45] focus:outline-none"
             />
@@ -508,8 +492,8 @@ export function QuickValuationForm({
 
         <p className="mt-2.5 text-center text-[11px] text-slate-500">
           {isAr
-            ? "استشارة سرية • استجابة في نفس اليوم عبر جميع الإمارات"
-            : "Confidential scoping • Same-day UAE advisory response"}
+            ? "استشارة سرية • استجابة في نفس اليوم في دبي وأبوظبي"
+            : "Confidential scoping • Same-day response in Dubai & Abu Dhabi"}
         </p>
       </div>
     </form>

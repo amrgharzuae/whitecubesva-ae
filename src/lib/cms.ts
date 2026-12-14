@@ -30,6 +30,8 @@ export interface WpPageCustomFields {
 
   // Extended bilingual fields for full-site WordPress editing
   wcBodyAr?: string | null;
+  wcAbuDhabiAddressEn?: string | null;
+  wcAbuDhabiAddressAr?: string | null;
   wcHeroSlidesEn?: string | null;
   wcHeroSlidesAr?: string | null;
   wcPillarsHeadingEn?: string | null;
@@ -122,6 +124,7 @@ export interface SiteSettings {
   emailAddress: string;
   emailHref: string;
   officeAddress: Record<Locale, string>;
+  abuDhabiOfficeAddress: Record<Locale, string>;
   footerCtaEyebrow: Record<Locale, string>;
   footerCtaTitle: Record<Locale, string>;
   footerSummary: Record<Locale, string>;
@@ -175,20 +178,24 @@ const DEFAULT_SETTINGS: SiteSettings = {
   emailAddress: "info@whitecubesva.ae",
   emailHref: "mailto:info@whitecubesva.ae",
   officeAddress: {
-    en: "Business Bay, Dubai, United Arab Emirates — Serving Dubai, Abu Dhabi, Sharjah & Northern Emirates",
-    ar: "الخليج التجاري، دبي، الإمارات العربية المتحدة — نخدم دبي وأبوظبي والشارقة والإمارات الشمالية",
+    en: "Burjuman Business Tower, Mankhool, Dubai — Office No. 40, Floor 18",
+    ar: "برج برجمان للأعمال، المنخول، دبي — مكتب رقم 40، الطابق 18",
+  },
+  abuDhabiOfficeAddress: {
+    en: "Al Mireejib St, Al Khalidiyah, 3, Abu Dhabi 20029 — Al Sawari Tower - B, Office No. 15",
+    ar: "شارع المريجب، الخالدية، 3، أبوظبي 20029 — برج الصواري - B، مكتب رقم 15",
   },
   footerCtaEyebrow: {
-    en: "DIRECT UAE VALUATION DESK",
-    ar: "استشارة تقييم مباشرة • الإمارات",
+    en: "DIRECT VALUATION DESK • DUBAI & ABU DHABI",
+    ar: "مكتب الاستشارات المباشر • دبي وأبوظبي",
   },
   footerCtaTitle: {
     en: "Ready to establish certified value before you transact?",
-    ar: "هل تحتاج لتقييم معتمد قبل البيع أو التمويل؟",
+    ar: "هل تحتاج لتقييم معتمد قبل اتخاذ قرار البيع أو الشراء؟",
   },
   footerSummary: {
-    en: "Independent RICS & IVSC aligned property, banking, machinery, and corporate valuation studio serving all seven UAE Emirates.",
-    ar: "مكتب تقييم واستشارات مستقل معتمد وفق معايير RICS والبنوك في دولة الإمارات العربية المتحدة.",
+    en: "Independent Real Estate and Plant & Machinery valuation advisory aligned with DLD (Dubai) and ADREC (Abu Dhabi).",
+    ar: "مكتب تقييم واستشارات مستقل متخصص في تقييم العقارات والمصانع والآلات وفق معايير DLD وADREC في دبي وأبوظبي.",
   },
 };
 
@@ -196,48 +203,48 @@ const DEFAULT_SLIDES: HeroSlideItem[] = [
   {
     image: "/images/hero-residential.jpg",
     tag: {
-      en: "Residential & Luxury Villas",
-      ar: "العقارات السكنية والفلل الفاخرة",
+      en: "Residential Real Estate Valuation",
+      ar: "تقييم العقارات السكنية",
     },
     title: {
       en: "Independent Market Value Before You List or Acquire",
       ar: "تحديد القيمة السوقية العادلة قبل البيع أو الاستحواذ",
     },
     subtitle: {
-      en: "Verified DLD & ADM comparable transaction analysis for penthouses, villas, and residential portfolios.",
-      ar: "تحليل صفقات موثقة من دائرة الأراضي والأملاك للشقق الفاخرة والفلل والمحافظ السكنية.",
+      en: "Verified DLD & ADREC comparable transaction analysis for villas, apartments, and residential portfolios in Dubai and Abu Dhabi.",
+      ar: "تحليل صفقات موثقة من دائرة الأراضي والأملاك (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC) للفلل والشقق في دبي وأبوظبي.",
     },
     hrefSlug: "residential-commercial-real-estate-valuation",
   },
   {
     image: "/images/hero-commercial.jpg",
     tag: {
-      en: "Commercial & Bank Collateral",
-      ar: "العقارات التجارية والتمويل البنكي",
+      en: "Commercial Real Estate Valuation",
+      ar: "تقييم العقارات التجارية",
     },
     title: {
-      en: "Credit-Grade RICS Appraisals Approved by UAE Banks",
-      ar: "تقارير RICS معتمدة لدى البنوك ومؤسسات التمويل الإماراتية",
+      en: "Commercial Property Appraisals Across Dubai & Abu Dhabi",
+      ar: "تقييمات العقارات التجارية والاستثمارية في دبي وأبوظبي",
     },
     subtitle: {
-      en: "Red Book and IVS compliant valuations for office towers, retail hubs, and mortgage underwriting.",
-      ar: "تقييمات متوافقة مع الكتاب الأحمر وIVS للأبراج المكتبية ومراكز التجزئة والتمويل العقاري.",
+      en: "Empirical yield, rental evidence, and discounted cash-flow appraisals for office towers, retail spaces, and commercial assets.",
+      ar: "تحليل دقيق للعوائد الإيجارية والتدفقات النقدية للأبراج المكتبية ومراكز التجزئة والأصول التجارية في دبي وأبوظبي.",
     },
-    hrefSlug: "bank-mortgage-valuations",
+    hrefSlug: "residential-commercial-real-estate-valuation",
   },
   {
-    image: "/images/hero-industrial.jpg",
+    image: "/images/plant-machinery.jpg",
     tag: {
-      en: "Plant, Machinery & Industrial",
-      ar: "المصانع والآلات والأصول الصناعية",
+      en: "Plant & Machinery Valuation",
+      ar: "تقييم المصانع والآلات والمعدات",
     },
     title: {
-      en: "Technical Asset & IFRS Valuations Across 7 Emirates",
-      ar: "تقييم فني للمصانع والمعدات وفق معايير IFRS عبر الإمارات",
+      en: "Technical Plant & Machinery Valuations in Dubai & Abu Dhabi",
+      ar: "تقييم فني للمصانع والآلات والمعدات في دبي وأبوظبي",
     },
     subtitle: {
-      en: "Line-by-line fixed asset audits, depreciated replacement cost, and industrial facility appraisals.",
-      ar: "تدقيق تفصيلي للأصول الثابتة وحساب تكلفة الاستبدال وتقييم المنشآت الصناعية.",
+      en: "Line-by-line fixed asset audits, depreciated replacement cost, and industrial equipment appraisals for IFRS and insurance.",
+      ar: "تدقيق تفصيلي للأصول الثابتة وحساب تكلفة الاستبدال وتقييم المعدات الصناعية لأغراض IFRS والتأمين.",
     },
     hrefSlug: "plant-machinery-valuation",
   },
@@ -245,16 +252,16 @@ const DEFAULT_SLIDES: HeroSlideItem[] = [
 
 const DEFAULT_HOME: HomeContent = {
   heroEyebrow: {
-    en: "RICS Regulated • Bank-Approved UAE Valuation Advisory",
-    ar: "معتمد وفق RICS • استشارات تقييم مقبولة لدى البنوك في الإمارات",
+    en: "DLD & ADREC Aligned Valuations • Dubai & Abu Dhabi",
+    ar: "تقييمات متوافقة مع DLD وADREC • دبي وأبوظبي",
   },
   heroTitle: {
     en: "Before You Sell, Value First.",
     ar: "قبل أن تبيع، قيّم أولاً.",
   },
   heroSubtitle: {
-    en: "Independent RICS-regulated and UAE bank-approved valuation & advisory reports for property sellers, buyers, financial institutions, and corporate asset portfolios.",
-    ar: "تقارير تقييم واستشارات مستقلة معتمدة وفق معايير RICS والبنوك الإماراتية لمُلّاك العقارات والبائعين والمشترين والمؤسسات المالية ومحافظ الأصول المؤسسية.",
+    en: "Independent Real Estate and Plant & Machinery valuation advisory aligned with Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC).",
+    ar: "خدمات تقييم واستشارات مستقلة للعقارات والمصانع والآلات والمعدات متوافقة مع دائرة الأراضي والأملاك (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC) في دبي وأبوظبي.",
   },
   pillarsEyebrow: {
     en: "WHY WHITE CUBES",
@@ -270,13 +277,13 @@ const DEFAULT_HOME: HomeContent = {
         badge: "Market Intelligence",
         title: "Data-Driven Market Intelligence",
         description:
-          "Every valuation is anchored in verified Dubai Land Department (DLD) and Abu Dhabi transaction comparables—separating true clearing prices from speculative listing asks.",
+          "Every valuation is anchored in verified Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC) transaction comparables—separating true clearing prices from speculative listing asks.",
       },
       {
-        badge: "Institutional Standard",
-        title: "Bank-Approved RICS Reports",
+        badge: "DLD • ADREC",
+        title: "DLD & ADREC Regulatory Alignment",
         description:
-          "Red Book and IVS compliant appraisal reports accepted by UAE retail mortgages, corporate credit committees, and financial auditors.",
+          "Real estate and asset valuation reports structured to meet Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC) regulatory frameworks.",
       },
       {
         badge: "Zero Brokerage Conflict",
@@ -285,10 +292,10 @@ const DEFAULT_HOME: HomeContent = {
           "We operate exclusively as valuation and advisory specialists—never taking brokerage commissions—protecting your position before negotiation.",
       },
       {
-        badge: "UAE-Wide Coverage",
-        title: "Fast Turnaround Across All 7 Emirates",
+        badge: "Dubai & Abu Dhabi",
+        title: "Real Estate & Plant Machinery Specialists",
         description:
-          "Streamlined site inspections and disciplined reporting timelines spanning Dubai, Abu Dhabi, Sharjah, and the Northern Emirates.",
+          "Focused site inspections and disciplined reporting timelines from our offices in Burjuman (Dubai) and Al Khalidiyah (Abu Dhabi).",
       },
     ],
     ar: [
@@ -296,13 +303,13 @@ const DEFAULT_HOME: HomeContent = {
         badge: "ذكاء السوق",
         title: "معلومات سوقية مبنية على البيانات الفعلية",
         description:
-          "نستند إلى بيانات الصفقات المسجلة لدى دائرة الأراضي والأملاك والجهات الرسمية لتحليل السيولة الفعلية والأسعار الحقيقية بعيداً عن الأسعار المعلنة.",
+          "نستند إلى بيانات الصفقات الموثقة لدى دائرة الأراضي والأملاك في دبي (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC) لتحليل القيم الفعلية بعيداً عن الأسعار المعلنة.",
       },
       {
-        badge: "معايير مؤسسية",
-        title: "تقارير RICS معتمدة لدى البنوك",
+        badge: "DLD • ADREC",
+        title: "توافق تنظيمي مع DLD وADREC",
         description:
-          "تقارير متوافقة مع الكتاب الأحمر (Red Book) ومعايير التقييم الدولية ومقبولة لدى لجان الائتمان في البنوك التجارية والإسلامية.",
+          "تقارير تقييم عقارية وصناعية مصممة وفق متطلبات دائرة الأراضي والأملاك في دبي (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC).",
       },
       {
         badge: "استقلالية تامة",
@@ -311,10 +318,10 @@ const DEFAULT_HOME: HomeContent = {
           "نحن لا نعمل في الوساطة العقارية ولا نتقاضى عمولات بيع؛ مما يضمن لك رأياً مهنياً محايداً يحمي قرارك الاستثماري.",
       },
       {
-        badge: "تغطية إماراتية شاملة",
-        title: "إنجاز سريع عبر جميع الإمارات السبع",
+        badge: "دبي وأبوظبي",
+        title: "متخصصون في العقارات والمصانع والآلات",
         description:
-          "معاينة ميدانية سريعة وتسليم منضبط للتقارير في دبي وأبوظبي والشارقة والإمارات الشمالية للعقارات والمصانع والأعمال.",
+          "معاينة ميدانية دقيقة وتسليم منضبط للتقارير عبر مكتبينا في برجمان بدبي والخالدية بأبوظبي.",
       },
     ],
   },
@@ -323,47 +330,25 @@ const DEFAULT_HOME: HomeContent = {
 
 const DEFAULT_ACCREDITATIONS: AccreditationItem[] = [
   {
-    code: "RICS",
-    title: {
-      en: "RICS Valuation — Global Standards (Red Book)",
-      ar: "معايير التقييم العالمية للمعهد الملكي للمساحين القانونيين (RICS)",
-    },
-    detail: {
-      en: "Every real estate and asset valuation adheres to RICS Red Book mandatory ethics, conflict-of-interest checks, basis of value definitions, and peer-review sign-off protocols.",
-      ar: "يلتزم كل تقييم عقاري وأصولي بأخلاقيات الكتاب الأحمر (Red Book) وفحص تعارض المصالح وتحديد أساس القيمة وبروتوكولات المراجعة الفنية المعتمدة.",
-    },
-  },
-  {
     code: "DLD",
     title: {
-      en: "Dubai Land Department (DLD) Benchmarks",
-      ar: "مؤشرات ومعايير دائرة الأراضي والأملاك في دبي (DLD)",
+      en: "Dubai Land Department (DLD)",
+      ar: "دائرة الأراضي والأملاك في دبي (DLD)",
     },
     detail: {
-      en: "Valuations are calibrated using verified Dubai transaction registries, master-community title records, and DLD Golden Visa & regulatory valuation thresholds.",
-      ar: "تستند التقييمات إلى سجلات الصفقات الموثقة في دبي وسندات الملكية المعتمدة ومتطلبات التقييم التنظيمية بما في ذلك الإقامة الذهبية.",
+      en: "Dubai valuations are calibrated using verified DLD transaction registries, master-community title records, and DLD Golden Visa & regulatory valuation thresholds.",
+      ar: "تستند تقييمات دبي إلى سجلات الصفقات الموثقة لدى دائرة الأراضي والأملاك وسندات الملكية المعتمدة ومتطلبات الإقامة الذهبية والتنظيم العقاري.",
     },
   },
   {
-    code: "RERA",
+    code: "ADREC",
     title: {
-      en: "Real Estate Regulatory Agency (RERA)",
-      ar: "مؤسسة التنظيم العقاري (RERA)",
+      en: "Abu Dhabi Real Estate Centre (ADREC)",
+      ar: "هيئة اعتماد تقرير أبوظبي (ADREC)",
     },
     detail: {
-      en: "Rental index benchmarking, escrow project monitoring alignment, and jointly owned property (JOP) valuation compliance across regulated Dubai developments.",
-      ar: "تطبيق مؤشرات الإيجار المعتمدة ومواءمة متطلبات حسابات الضمان والملكية المشتركة عبر المشاريع العقارية المنظمة في دبي.",
-    },
-  },
-  {
-    code: "IVSC",
-    title: {
-      en: "International Valuation Standards (IVS)",
-      ar: "معايير التقييم الدولية (IVSC)",
-    },
-    detail: {
-      en: "Full compliance with IVS 100–500 across real property, plant & equipment (IVS 300), and business & intangible asset engagements (IVS 200 / 210) for IFRS 13 and IAS 36.",
-      ar: "امتثال كامل لمعايير التقييم الدولية عبر العقارات والمصانع والمعدات والأعمال والأصول غير الملموسة لأغراض المعايير المحاسبية الدولية IFRS.",
+      en: "Abu Dhabi property valuations are aligned with Abu Dhabi Real Estate Centre (ADREC) transaction data, title verification standards, and regulatory reporting requirements.",
+      ar: "تتوافق تقييمات عقارات أبوظبي مع بيانات الصفقات ومعايير التحقق من الملكية ومتطلبات التقارير التنظيمية المعتمدة لدى هيئة اعتماد تقرير أبوظبي (ADREC).",
     },
   },
 ];
@@ -374,40 +359,40 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     wpSlug: "residential-commercial-real-estate-valuation",
     order: 1,
     code: "01",
-    drawerPurpose: "Residential & Commercial Real Estate",
+    drawerPurpose: "Real Estate Valuation",
     shortLabel: {
       en: "Real Estate Valuation",
-      ar: "تقييم العقارات",
+      ar: "تقييم العقارات السكنية والتجارية",
     },
     title: {
-      en: "Residential & Commercial Real Estate Valuation",
+      en: "Real Estate Valuation (Residential & Commercial)",
       ar: "تقييم العقارات السكنية والتجارية",
     },
     summary: {
-      en: "Independent market value and market rent appraisals for villas, apartments, office towers, retail hubs, hospitality assets, and mixed-use developments across the UAE.",
-      ar: "تقييمات مستقلة للقيمة السوقية والقيمة الإيجارية للفلل والشقق والأبراج المكتبية ومراكز التجزئة والأصول الفندقية والمشاريع متعددة الاستخدامات في الإمارات.",
+      en: "Independent market value and market rent appraisals for villas, apartments, office towers, retail hubs, hospitality assets, and mixed-use developments across Dubai and Abu Dhabi.",
+      ar: "تقييمات مستقلة للقيمة السوقية والقيمة الإيجارية للفلل والشقق والأبراج المكتبية ومراكز التجزئة والأصول الفندقية والمشاريع متعددة الاستخدامات في دبي وأبوظبي.",
     },
     body: {
       en: [
-        "Whether establishing an asking price before listing an asset, structuring a family-office acquisition, or supporting IFRS financial reporting, our real estate valuations deliver defensible market clarity.",
-        "Every assignment combines physical site inspection, title and Oqood/Ejari document verification, comparable transaction analysis, and discounted cash-flow (DCF) modeling tailored to the micro-location.",
+        "Whether establishing an asking price before listing an asset, structuring a family-office acquisition, or supporting IFRS financial reporting, our real estate valuations deliver defensible market clarity across Dubai and Abu Dhabi.",
+        "Every assignment combines physical site inspection, title and Oqood/Tawtheeq document verification, DLD/ADREC comparable transaction analysis, and discounted cash-flow (DCF) modeling tailored to the micro-location.",
       ],
       ar: [
-        "سواء كنت تحدد السعر العادل قبل طرح العقار للبيع، أو تهيكل صفقة استحواذ لمكتب عائلي، أو تعد تقارير مالية وفق معايير IFRS، توفر تقييماتنا العقارية رؤية سوقية دقيقة وموثوقة.",
-        "يجمع كل تكليف بين المعاينة الميدانية والتحقق من سندات الملكية وعقود الإيجار، وتحليل الصفقات المماثلة، ونمذجة التدفقات النقدية المخصومة بما يتناسب مع خصائص الموقع.",
+        "سواء كنت تحدد السعر العادل قبل طرح العقار للبيع، أو تهيكل صفقة استحواذ لمكتب عائلي، أو تعد تقارير مالية وفق معايير IFRS، توفر تقييماتنا العقارية رؤية سوقية دقيقة وموثوقة في دبي وأبوظبي.",
+        "يجمع كل تكليف بين المعاينة الميدانية والتحقق من سندات الملكية وعقود الإيجار، وتحليل الصفقات المماثلة لدى DLD وADREC، ونمذجة التدفقات النقدية المخصومة بما يتناسب مع خصائص الموقع.",
       ],
     },
     deliverables: {
       en: [
-        "RICS Red Book & IVS compliant valuation report",
+        "Comprehensive property valuation report aligned with DLD & ADREC",
         "Physical inspection with photographic & area audit",
-        "Comparable transaction & rental evidence schedule",
+        "DLD / ADREC comparable transaction & rental evidence schedule",
         "Income capitalization / DCF & residual land sensitivity",
       ],
       ar: [
-        "تقرير تقييم متوافق مع معايير RICS والكتاب الأحمر وIVS",
+        "تقرير تقييم عقاري شامل متوافق مع متطلبات DLD وADREC",
         "معاينة ميدانية وتوثيق فوتوغرافي وتدقيق للمساحات",
-        "جدول مقارنة الصفقات والأدلة الإيجارية الفعلية",
+        "جدول مقارنة الصفقات والأدلة الإيجارية الفعلية في دبي وأبوظبي",
         "تحليل رسملة الدخل والتدفقات النقدية المخصومة وحساسية الأرض",
       ],
     },
@@ -437,106 +422,35 @@ const DEFAULT_SERVICES: ServiceItem[] = [
         "عقود الإيجار (إيجاري / توثيق) وفواتير رسوم الخدمات",
       ],
     },
-    standards: ["RICS Red Book", "IVSC", "DLD / RERA"],
+    standards: ["DLD", "ADREC", "IFRS"],
     image: "/images/hero-residential.jpg",
-  },
-  {
-    slug: "bank-mortgage-valuations",
-    wpSlug: "bank-mortgage-valuations",
-    order: 2,
-    code: "02",
-    drawerPurpose: "Bank & Mortgage Collateral",
-    shortLabel: {
-      en: "Bank & Mortgage Appraisals",
-      ar: "تقييمات البنوك والتمويل",
-    },
-    title: {
-      en: "Bank & Mortgage Valuations",
-      ar: "تقييمات البنوك والتمويل العقاري",
-    },
-    summary: {
-      en: "Rapid, credit-grade collateral appraisals structured for UAE retail mortgages, corporate syndicated facilities, Islamic Murabaha/Ijara structuring, and loan-to-value reviews.",
-      ar: "تقييمات ضمانات سريعة ومعتمدة للتمويل السكني للأفراد، والتسهيلات البنكية للشركات، وهيكلة التمويل الإسلامي (المرابحة والإجارة)، ومراجعات نسبة التمويل إلى القيمة.",
-    },
-    body: {
-      en: [
-        "White Cubes serves as an approved valuation partner for financial institutions requiring objective collateral risk assessment across residential, commercial, industrial, and development portfolios.",
-        "Our turnaround protocols balance institutional speed with rigorous compliance checks—verifying marketability, forced-sale indicators, lease covenants, and asset liquidity.",
-      ],
-      ar: [
-        "تعمل وايت كيوبس كشريك تقييم معتمد للمؤسسات المالية التي تتطلب تقييماً موضوعياً لمخاطر الضمانات عبر المحافظ السكنية والتجارية والصناعية والتطويرية.",
-        "توازن إجراءاتنا بين سرعة الإنجاز المؤسسي والتدقيق التنظيمي الصارم، بما يشمل قابلية التسويق، ومؤشرات البيع القسري، وشروط الإيجار، وسيولة الأصل.",
-      ],
-    },
-    deliverables: {
-      en: [
-        "Bank-panel formatted collateral valuation certificate",
-        "Market Value & Forced Sale Value (FSV) benchmarks",
-        "Reinstatement cost assessment for insurance coverage",
-        "Marketability, liquidity & tenant concentration review",
-      ],
-      ar: [
-        "شهادة تقييم ضمانات بصيغة معتمدة لدى البنوك",
-        "تحديد القيمة السوقية وقيمة البيع القسري المرجعية",
-        "تقدير تكلفة إعادة البناء لأغراض التأمين",
-        "مراجعة قابلية التسويق والسيولة وتركّز المستأجرين",
-      ],
-    },
-    useCases: {
-      en: [
-        "Retail Home Mortgages",
-        "Refinancing & Equity Release",
-        "Corporate Credit Facilities",
-        "Islamic Ijara / Murabaha",
-      ],
-      ar: [
-        "التمويل العقاري للأفراد",
-        "إعادة التمويل وفك الرهن",
-        "التسهيلات الائتمانية للشركات",
-        "هيكلة الإجارة والمرابحة",
-      ],
-    },
-    requiredDocuments: {
-      en: [
-        "Bank valuation instruction or offer letter reference",
-        "Title Deed / SPA & site plan",
-        "Lease agreements or construction cost schedule (if under development)",
-      ],
-      ar: [
-        "خطاب تكليف البنك أو مرجع طلب التمويل",
-        "سند الملكية أو اتفاقية البيع والمخطط الهندسي",
-        "عقود الإيجار أو جدول تكاليف الإنشاء للمشاريع قيد التطوير",
-      ],
-    },
-    standards: ["UAE Central Bank", "RICS", "IVS"],
-    image: "/images/hero-commercial.jpg",
   },
   {
     slug: "plant-machinery-valuation",
     wpSlug: "plant-machinery-valuation",
-    order: 3,
-    code: "03",
-    drawerPurpose: "Plant & Machinery",
+    order: 2,
+    code: "02",
+    drawerPurpose: "Plant & Machinery Valuation",
     shortLabel: {
       en: "Plant & Machinery Valuation",
-      ar: "تقييم المصانع والآلات",
+      ar: "تقييم المصانع والآلات والمعدات",
     },
     title: {
       en: "Plant & Machinery Valuation",
       ar: "تقييم المصانع والآلات والمعدات",
     },
     summary: {
-      en: "Technical asset appraisals for manufacturing lines, logistics fleets, MEP infrastructure, medical equipment, and industrial facilities for IFRS, M&A, and lending.",
-      ar: "تقييمات فنية متخصصة لخطوط الإنتاج، وأساطيل النقل والخدمات اللوجستية، والأنظمة الكهروميكانيكية، والمعدات الطبية، والمنشآت الصناعية لأغراض IFRS والدمج والاستحواذ والتمويل.",
+      en: "Technical asset appraisals for manufacturing lines, logistics fleets, MEP infrastructure, medical equipment, and industrial facilities across Dubai and Abu Dhabi for IFRS, audits, and insurance.",
+      ar: "تقييمات فنية متخصصة لخطوط الإنتاج، وأساطيل النقل والخدمات اللوجستية، والأنظمة الكهروميكانيكية، والمعدات الطبية، والمنشآت الصناعية في دبي وأبوظبي لأغراض IFRS والتدقيق والتأمين.",
     },
     body: {
       en: [
-        "Industrial and operating businesses rely on specialized valuation engineering to capture the true economic worth of specialized machinery, production lines, and fixed plant installations.",
-        "Our technical valuers verify serial registries, nameplate capacities, remaining useful life, technological obsolescence, and global secondary-market benchmarks.",
+        "Industrial and operating enterprises across Dubai and Abu Dhabi rely on specialized valuation engineering to capture the true economic worth of production lines, heavy machinery, and fixed plant installations.",
+        "Our technical valuers verify serial registries, nameplate capacities, remaining useful life, technological obsolescence, and secondary-market benchmarks.",
       ],
       ar: [
-        "تعتمد الشركات الصناعية والتشغيلية على هندسة تقييم متخصصة لقياس القيمة الاقتصادية الحقيقية للآلات وخطوط الإنتاج والتجهيزات المصنعية الثابتة.",
-        "يتحقق خبراؤنا الفنيون من السجلات التسلسلية والقدرات الإنتاجية والعمر الاقتصادي المتبقي والتقادم التقني ومقارنات الأسواق الثانوية العالمية.",
+        "تعتمد الشركات الصناعية والتشغيلية في دبي وأبوظبي على هندسة تقييم متخصصة لقياس القيمة الاقتصادية الحقيقية للآلات وخطوط الإنتاج والتجهيزات المصنعية الثابتة.",
+        "يتحقق خبراؤنا الفنيون من السجلات التسلسلية والقدرات الإنتاجية والعمر الاقتصادي المتبقي والتقادم التقني ومقارنات الأسواق الثانوية.",
       ],
     },
     deliverables: {
@@ -556,14 +470,14 @@ const DEFAULT_SERVICES: ServiceItem[] = [
     useCases: {
       en: [
         "Manufacturing & Free Zone Plants",
-        "Asset-Backed Industrial Lending",
         "IAS 16 Revaluation & Insurance",
-        "Fleet & Heavy Equipment Audits",
+        "Industrial Asset Audits",
+        "Fleet & Heavy Equipment Valuations",
       ],
       ar: [
         "المصانع ومرافق المناطق الحرة",
-        "التمويل بضمان المعدات الصناعية",
         "إعادة التقييم والتأمين (IAS 16)",
+        "تدقيق الأصول الصناعية",
         "تقييم الأساطيل والمعدات الثقيلة",
       ],
     },
@@ -579,150 +493,79 @@ const DEFAULT_SERVICES: ServiceItem[] = [
         "سجلات الصيانة ومخططات توزيع خطوط الإنتاج",
       ],
     },
-    standards: ["IVS 300", "IAS 16 / IFRS 13", "RICS"],
-    image: "/images/hero-industrial.jpg",
+    standards: ["IAS 16", "IFRS 13", "DRC / OLV"],
+    image: "/images/plant-machinery.jpg",
   },
   {
-    slug: "business-intangible-asset-valuation",
-    wpSlug: "business-intangible-asset-valuation",
-    order: 4,
-    code: "04",
-    drawerPurpose: "Business & Intangible Assets",
+    slug: "dld-adrec-advisory",
+    wpSlug: "dld-adrec-advisory",
+    order: 3,
+    code: "03",
+    drawerPurpose: "DLD & ADREC Advisory",
     shortLabel: {
-      en: "Business & Intangible Assets",
-      ar: "تقييم الأعمال والأصول غير الملموسة",
+      en: "DLD & ADREC Advisory",
+      ar: "استشارات DLD وADREC",
     },
     title: {
-      en: "Business & Intangible Asset Valuation",
-      ar: "تقييم الأعمال والأصول غير الملموسة",
+      en: "DLD & ADREC Regulatory Advisory",
+      ar: "استشارات دائرة الأراضي (DLD) وهيئة أبوظبي (ADREC)",
     },
     summary: {
-      en: "Enterprise equity valuations, Purchase Price Allocation (PPA), goodwill impairment testing, brand equity, and shareholder buyout opinions for UAE corporations and SMEs.",
-      ar: "تقييم حصص الملكية والشركات، وتخصيص سعر الشراء (PPA)، واختبارات انخفاض قيمة الشهرة، وقيمة العلامات التجارية، وتقارير تخارج الشركاء للشركات في الإمارات.",
+      en: "Regulatory valuation advisory aligned with Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC) for Golden Visa property thresholds, gifting, inheritance, and feasibility reviews.",
+      ar: "استشارات تقييم تنظيمية متوافقة مع دائرة الأراضي والأملاك في دبي (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC) لمتطلبات الإقامة الذهبية والهبة والميراث ودراسات الجدوى.",
     },
     body: {
       en: [
-        "Strategic transactions, partner restructurings, and UAE corporate tax or audit mandates require objective enterprise valuation grounded in verifiable cash flows and sector multiples.",
-        "We apply income, market, and asset-based methodologies across operating entities, holding structures, intellectual property, customer contracts, and trademarks.",
+        "Navigating Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC) regulatory frameworks requires precise documentation authored by recognized valuation specialists.",
+        "White Cubes advises developers, property owners, and legal counsel on Golden Visa valuation submissions, gifting and inheritance valuations, market rent benchmarking, and highest-and-best-use studies.",
       ],
       ar: [
-        "تتطلب الصفقات الاستراتيجية وإعادة هيكلة الشركاء ومتطلبات التدقيق وضريبة الشركات في الإمارات تقييماً موضوعياً للأعمال يستند إلى التدفقات النقدية ومضاعفات القطاع.",
-        "نطبق مناهج الدخل والسوق والأصول عبر الشركات التشغيلية والكيانات القابضة والملكية الفكرية وعقود العملاء والعلامات التجارية.",
+        "يتطلب التعامل مع أطر دائرة الأراضي والأملاك في دبي (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC) تقارير دقيقة صادرة عن متخصصين معتمدين.",
+        "تقدم وايت كيوبس الاستشارات للمطورين ومُلّاك العقارات والمستشارين القانونيين في طلبات تقييم الإقامة الذهبية، وتقييمات الهبة والميراث، ومؤشرات القيمة الإيجارية، ودراسات أعلى وأفضل استخدام.",
       ],
     },
     deliverables: {
       en: [
-        "Enterprise & Equity Value DCF + trading/transaction multiples",
-        "IFRS 3 Purchase Price Allocation (PPA) & IAS 36 impairment",
-        "Intangible asset valuation (brands, IP, software, licenses)",
-        "Shareholder dispute & M&A fairness opinion support",
-      ],
-      ar: [
-        "تقييم قيمة المنشأة وحقوق الملكية بالتدفقات المخصومة والمضاعفات",
-        "تخصيص سعر الشراء (IFRS 3) واختبارات انخفاض القيمة (IAS 36)",
-        "تقييم الأصول غير الملموسة (العلامات التجارية والتراخيص والبرمجيات)",
-        "دعم تقارير العدالة المالية وفض نزاعات الشركاء والاندماج والاستحواذ",
-      ],
-    },
-    useCases: {
-      en: [
-        "M&A & Shareholder Buyouts",
-        "UAE Corporate Tax Structuring",
-        "Purchase Price Allocation (PPA)",
-        "Brand & IP Valuation",
-      ],
-      ar: [
-        "الاندماج وتخارج الشركاء",
-        "هيكلة ضريبة الشركات الإماراتية",
-        "تخصيص سعر الشراء (PPA)",
-        "تقييم العلامات التجارية والملكية الفكرية",
-      ],
-    },
-    requiredDocuments: {
-      en: [
-        "Audited financial statements (last 3 fiscal years)",
-        "Management projections, cap table & debt schedule",
-        "Trade license, key customer/supplier contracts & IP filings",
-      ],
-      ar: [
-        "القوائم المالية المدققة لآخر ثلاث سنوات مالية",
-        "التوقعات المالية وهيكل الملكية وجدول المديونية",
-        "الرخصة التجارية وعقود العملاء الرئيسيين وتسجيلات العلامة التجارية",
-      ],
-    },
-    standards: ["IVS 200 / 210", "IFRS 3 / IAS 36", "RICS"],
-    image: "/images/hero-commercial.jpg",
-  },
-  {
-    slug: "rera-dld-advisory",
-    wpSlug: "rera-dld-advisory",
-    order: 5,
-    code: "05",
-    drawerPurpose: "RERA / DLD Advisory",
-    shortLabel: {
-      en: "RERA & DLD Advisory",
-      ar: "استشارات ريرا ودائرة الأراضي",
-    },
-    title: {
-      en: "RERA / DLD Advisory",
-      ar: "استشارات ريرا ودائرة الأراضي والأملاك",
-    },
-    summary: {
-      en: "Regulatory valuation advisory for Dubai Golden Visa property thresholds, RERA rental disputes, DLD escrow/development compliance, and strata or jointly owned property reviews.",
-      ar: "استشارات تقييم تنظيمية لمتطلبات الإقامة الذهبية العقارية في دبي، والمنازعات الإيجارية لدى ريرا، والامتثال لحسابات الضمان والمشاريع لدى دائرة الأراضي والأملاك.",
-    },
-    body: {
-      en: [
-        "Navigating Dubai Land Department (DLD) and RERA regulatory frameworks requires precise documentation authored by recognized valuation specialists.",
-        "White Cubes advises developers, property owners, and legal counsel on Golden Visa valuation submissions, rental index benchmarking, project completion audits, and litigation support.",
-      ],
-      ar: [
-        "يتطلب التعامل مع أطر دائرة الأراضي والأملاك (DLD) ومؤسسة التنظيم العقاري (RERA) تقارير دقيقة صادرة عن متخصصين معتمدين.",
-        "تقدم وايت كيوبس الاستشارات للمطورين ومُلّاك العقارات والمستشارين القانونيين في طلبات تقييم الإقامة الذهبية، ومؤشرات الإيجار، وتدقيق نسب إنجاز المشاريع، ودعم الدعاوى العقارية.",
-      ],
-    },
-    deliverables: {
-      en: [
-        "DLD-compliant property valuation for Golden Visa & gifting",
-        "RERA rental valuation & market rent benchmarking",
-        "Jointly Owned Property (JOP) & service charge advisory",
+        "DLD & ADREC aligned property valuation for Golden Visa & gifting",
+        "Market rent benchmarking & lease renewal advisory",
+        "Inheritance, portfolio split & litigation support valuations",
         "Development feasibility & highest-and-best-use studies",
       ],
       ar: [
-        "تقييم عقاري متوافق مع دائرة الأراضي للإقامة الذهبية والهبات",
-        "تقييمات القيمة الإيجارية وفق مؤشرات ريرا والسوق",
-        "استشارات الملكية المشتركة ورسوم الخدمات",
+        "تقييم عقاري متوافق مع DLD وADREC للإقامة الذهبية والهبات",
+        "تقييمات القيمة الإيجارية السوقية ومراجعة تجديد العقود",
+        "تقييمات تقسيم المحافظ والميراث ودعم الدعاوى العقارية",
         "دراسات الجدوى التطويرية وأعلى وأفضل استخدام للأراضي",
       ],
     },
     useCases: {
       en: [
-        "UAE Golden Visa Thresholds",
-        "RERA Rental Dispute Evidence",
-        "DLD Gifting & Inheritance",
+        "Golden Visa Property Thresholds",
+        "DLD & ADREC Gifting & Inheritance",
+        "Market Rent Benchmarking",
         "Highest & Best Use Studies",
       ],
       ar: [
         "متطلبات الإقامة الذهبية العقارية",
-        "إثبات القيمة الإيجارية لدى ريرا",
         "تقييمات الهبة ونقل الملكية",
+        "تقييم القيمة الإيجارية السوقية",
         "دراسات أعلى وأفضل استخدام",
       ],
     },
     requiredDocuments: {
       en: [
-        "DLD Title Deed / Oqood certificate",
+        "DLD or ADREC Title Deed / Oqood certificate",
         "Emirates ID / Passport copy for regulatory submission",
-        "Existing Ejari contract or RDC dispute reference (if applicable)",
+        "Existing Ejari / Tawtheeq contract (if applicable)",
       ],
       ar: [
-        "سند الملكية أو شهادة عقود من دائرة الأراضي والأملاك",
+        "سند الملكية أو شهادة عقود من DLD أو ADREC",
         "صورة الهوية الإماراتية أو جواز السفر لأغراض التقديم",
-        "عقد إيجاري الحالي أو رقم ملف المنازعة الإيجارية (إن وجد)",
+        "عقد إيجاري أو توثيق الحالي (إن وجد)",
       ],
     },
-    standards: ["DLD", "RERA", "RICS"],
-    image: "/images/hero-residential.jpg",
+    standards: ["DLD", "ADREC"],
+    image: "/images/hero-commercial.jpg",
   },
 ];
 
@@ -735,26 +578,26 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
       ar: "عن وايت كيوبس للتقييم والاستشارات",
     },
     eyebrow: {
-      en: "INSTITUTIONAL ADVISORY • DUBAI & UAE",
-      ar: "استشارات مؤسسية • دبي والإمارات",
+      en: "INSTITUTIONAL ADVISORY • DUBAI & ABU DHABI",
+      ar: "استشارات مؤسسية • دبي وأبوظبي",
     },
     lead: {
-      en: "An independent UAE valuation and advisory practice built on empirical market intelligence, RICS regulatory rigor, and uncompromising objectivity.",
-      ar: "مكتب تقييم واستشارات مستقل في دولة الإمارات يرتكز على البيانات السوقية الموثّقة والالتزام الصارم بمعايير RICS والموضوعية الكاملة.",
+      en: "An independent Real Estate and Plant & Machinery valuation practice in Dubai and Abu Dhabi built on empirical market intelligence and DLD / ADREC alignment.",
+      ar: "مكتب تقييم واستشارات مستقل في دبي وأبوظبي متخصص في تقييم العقارات والمصانع والآلات ويرتكز على البيانات السوقية الموثّقة والتوافق مع DLD وADREC.",
     },
     sections: {
       en: [
         {
           heading: "Why Value First Before You Transact",
           paragraphs: [
-            "Real estate and corporate asset decisions in the UAE move rapidly, yet headline listing prices rarely reflect true transactional clearing levels. White Cubes bridges that gap with verified evidence before sellers list, buyers commit capital, or lenders underwrite credit.",
-            "Headquartered in Dubai and operating across all seven Emirates, our multidisciplinary team brings together RICS-qualified real estate surveyors, plant & machinery engineers, and corporate finance valuation analysts.",
+            "Real estate and industrial asset decisions in Dubai and Abu Dhabi move rapidly, yet headline listing prices rarely reflect true transactional clearing levels. White Cubes bridges that gap with verified evidence before sellers list or buyers commit capital.",
+            "With offices in Burjuman Business Tower (Dubai) and Al Sawari Tower (Abu Dhabi), our team brings together specialized real estate surveyors and plant & machinery valuation engineers.",
           ],
         },
         {
           heading: "Independence Without Conflict of Interest",
           paragraphs: [
-            "We do not operate brokerage desks or take sales commissions. Our sole mandate is objective valuation and strategic advisory—ensuring every report stands up to scrutiny by UAE banks, Big-Four auditors, regulatory authorities, and investment committees.",
+            "We do not operate brokerage desks or take sales commissions. Our sole mandate is objective valuation and strategic advisory—ensuring every report stands up to scrutiny by auditors, regulatory authorities, and investment committees.",
           ],
         },
       ],
@@ -762,14 +605,14 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
         {
           heading: "لماذا تبدأ بالتقييم قبل اتخاذ قرار البيع أو الشراء",
           paragraphs: [
-            "تتسارع قرارات الأصول والعقارات في دولة الإمارات، إلا أن الأسعار المعروضة نادراً ما تعكس القيم الفعلية للصفقات المنفذة. تسد وايت كيوبس هذه الفجوة بأدلة سوقية موثقة قبل طرح العقار للبيع أو ضخ رأس المال أو منح التمويل.",
-            "انطلاقاً من مقرنا في دبي وتغطيتنا لجميع إمارات الدولة السبع، يضم فريقنا مقيّمين عقاريين مسجّلين لدى RICS ومهندسين متخصصين في تقييم المصانع والمعدات ومحللين ماليين لتقييم الأعمال.",
+            "تتسارع قرارات الأصول والعقارات في دبي وأبوظبي، إلا أن الأسعار المعروضة نادراً ما تعكس القيم الفعلية للصفقات المنفذة. تسد وايت كيوبس هذه الفجوة بأدلة سوقية موثقة قبل طرح العقار للبيع أو ضخ رأس المال.",
+            "من خلال مكتبينا في برج برجمان للأعمال بدبي وبرج الصواري في الخالدية بأبوظبي، يضم فريقنا مقيّمين عقاريين ومهندسين متخصصين في تقييم المصانع والآلات والمعدات.",
           ],
         },
         {
           heading: "استقلالية تامة دون تعارض مصالح",
           paragraphs: [
-            "نحن لا نعمل في الوساطة العقارية ولا نتقاضى عمولات بيع. تقتصر رسالتنا على التقييم الموضوعي والاستشارات الاستراتيجية، مما يضمن صمود كل تقرير أمام تدقيق البنوك الإماراتية ومكاتب التدقيق العالمية والجهات التنظيمية ولجان الاستثمار.",
+            "نحن لا نعمل في الوساطة العقارية ولا نتقاضى عمولات بيع. تقتصر رسالتنا على التقييم الموضوعي والاستشارات الاستراتيجية، مما يضمن صمود كل تقرير أمام تدقيق مكاتب التدقيق والجهات التنظيمية ولجان الاستثمار.",
           ],
         },
       ],
@@ -779,23 +622,23 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
     slug: "services",
     wpSlug: "services",
     title: {
-      en: "Valuation & Strategic Advisory Services",
-      ar: "خدمات التقييم والاستشارات الاستراتيجية",
+      en: "Real Estate & Plant Machinery Valuation Services",
+      ar: "خدمات تقييم العقارات والمصانع والآلات",
     },
     eyebrow: {
-      en: "PRACTICE AREAS • RICS & IVSC",
-      ar: "مجالات الممارسة • RICS وIVSC",
+      en: "CORE PRACTICES • DUBAI & ABU DHABI",
+      ar: "التخصصات الأساسية • دبي وأبوظبي",
     },
     lead: {
-      en: "Comprehensive valuation coverage across real estate, banking collateral, industrial plant & machinery, business equity, and Dubai regulatory mandates.",
-      ar: "تغطية شاملة للتقييم عبر العقارات والضمانات البنكية والمصانع والآلات وتقييم الشركات والاستشارات التنظيمية في دبي.",
+      en: "Focused valuation coverage across residential & commercial real estate, industrial plant & machinery, and DLD / ADREC regulatory mandates in Dubai and Abu Dhabi.",
+      ar: "تغطية متخصصة لتقييم العقارات السكنية والتجارية والمصانع والآلات والمعدات والاستشارات التنظيمية لدى DLD وADREC في دبي وأبوظبي.",
     },
     sections: {
       en: [
         {
           heading: "Tailored to Purpose, Jurisdiction, and Reporting Standard",
           paragraphs: [
-            "Every valuation instruction begins with clear scope definition—identifying the basis of value, statutory context, inspection requirements, and reporting format required by your bank, auditor, court, or investment committee.",
+            "Every valuation instruction begins with clear scope definition—identifying the basis of value, statutory context, inspection requirements, and reporting format required in Dubai or Abu Dhabi.",
           ],
         },
       ],
@@ -803,7 +646,7 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
         {
           heading: "منهجية مصممة وفق الغرض والاختصاص ومعايير الإفصاح",
           paragraphs: [
-            "يبدأ كل تكليف تقييم بتحديد دقيق لنطاق العمل، بما يشمل أساس القيمة والسياق التنظيمي ومتطلبات المعاينة وصيغة التقرير المعتمدة لدى البنك أو المدقق المالي أو الجهة القضائية أو لجنة الاستثمار.",
+            "يبدأ كل تكليف تقييم بتحديد دقيق لنطاق العمل، بما يشمل أساس القيمة والسياق التنظيمي ومتطلبات المعاينة وصيغة التقرير المعتمدة في دبي أو أبوظبي.",
           ],
         },
       ],
@@ -813,23 +656,23 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
     slug: "accreditations",
     wpSlug: "accreditations",
     title: {
-      en: "Accreditations, Standards & Governance",
-      ar: "الاعتمادات والمعايير والحوكمة",
+      en: "Accreditations & Regulatory Approvals",
+      ar: "الاعتمادات والموافقات التنظيمية",
     },
     eyebrow: {
-      en: "REGULATORY COMPLIANCE • UAE & GLOBAL",
-      ar: "الامتثال التنظيمي • محلياً وعالمياً",
+      en: "REGULATORY APPROVALS • DLD (DUBAI) & ADREC (ABU DHABI)",
+      ar: "الاعتمادات التنظيمية • DLD (دبي) وADREC (أبوظبي)",
     },
     lead: {
-      en: "Every White Cubes valuation report is governed by internationally recognized Red Book and IVS frameworks alongside UAE federal and emirate-level regulations.",
-      ar: "يخضع كل تقرير تقييم صادر عن وايت كيوبس لأعلى المعايير الدولية (الكتاب الأحمر وIVS) جنباً إلى جنب مع اللوائح الاتحادية والمحلية في دولة الإمارات.",
+      en: "White Cubes operates in alignment with Dubai Land Department (DLD) in Dubai and Abu Dhabi Real Estate Centre (ADREC) in Abu Dhabi.",
+      ar: "تعمل وايت كيوبس وفق الاعتمادات والأطر التنظيمية لدائرة الأراضي والأملاك في دبي (DLD) وهيئة اعتماد تقرير أبوظبي (ADREC).",
     },
     sections: {
       en: [
         {
           heading: "Quality Assurance & Peer Review Protocol",
           paragraphs: [
-            "Each valuation undergoes a two-tier technical and compliance review prior to sign-off: primary inspection and modeling by a sector specialist, followed by independent verification of comparable evidence, assumptions, and RICS/IVSC compliance.",
+            "Each valuation undergoes a two-tier technical and compliance review prior to sign-off: primary inspection and modeling by a sector specialist, followed by independent verification of comparable evidence, assumptions, and DLD / ADREC compliance.",
             "Our governance framework maintains strict client confidentiality, conflict-of-interest screening prior to engagement, and full audit trails across all supporting market evidence.",
           ],
         },
@@ -838,7 +681,7 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
         {
           heading: "بروتوكول ضمان الجودة والمراجعة الفنية",
           paragraphs: [
-            "يمر كل تقرير تقييم بمراجعة فنية وتنظيمية من مستويين قبل الاعتماد النهائي: المعاينة والنمذجة الأساسية بواسطة خبير القطاع، يليها تدقيق مستقل للأدلة المقارنة والافتراضات والامتثال لمعايير RICS وIVSC.",
+            "يمر كل تقرير تقييم بمراجعة فنية وتنظيمية من مستويين قبل الاعتماد النهائي: المعاينة والنمذجة الأساسية بواسطة خبير القطاع، يليها تدقيق مستقل للأدلة المقارنة والافتراضات والامتثال لمتطلبات DLD وADREC.",
             "تلتزم حوكمة المكتب بالسرية التامة للعملاء، وفحص تعارض المصالح قبل قبول أي تكليف، وحفظ سجل تدقيق كامل لجميع الأدلة السوقية الداعمة.",
           ],
         },
@@ -853,19 +696,19 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
       ar: "اطلب تقييماً أو استشارة متخصصة",
     },
     eyebrow: {
-      en: "DIRECT ADVISORY DESK • DUBAI, UAE",
-      ar: "مكتب الاستشارات المباشر • دبي، الإمارات",
+      en: "DIRECT ADVISORY DESK • DUBAI & ABU DHABI",
+      ar: "مكتب الاستشارات المباشر • دبي وأبوظبي",
     },
     lead: {
-      en: "Speak directly with our UAE valuation specialists to scope your residential, commercial, banking, industrial, or corporate valuation assignment.",
-      ar: "تواصل مباشرة مع خبراء التقييم في الإمارات لتحديد نطاق تقييم العقارات السكنية أو التجارية أو الضمانات البنكية أو المصانع أو الشركات.",
+      en: "Speak directly with our Dubai and Abu Dhabi valuation specialists to scope your real estate or plant & machinery valuation assignment.",
+      ar: "تواصل مباشرة مع خبراء التقييم في دبي وأبوظبي لتحديد نطاق تقييم العقارات أو المصانع والآلات والمعدات.",
     },
     sections: {
       en: [
         {
           heading: "Rapid Scoping & Transparent Fee Proposals",
           paragraphs: [
-            "Share your property location, asset category, and valuation purpose using the request form, or reach our advisory desk directly via phone or WhatsApp for immediate turnaround estimates.",
+            "Share your property location, asset category, and valuation purpose using the request form, or reach our Dubai and Abu Dhabi offices directly via phone or WhatsApp.",
           ],
         },
       ],
@@ -873,7 +716,7 @@ const DEFAULT_PAGES: CmsSnapshot["pages"] = {
         {
           heading: "تحديد سريع لنطاق العمل وعروض أتعاب واضحة",
           paragraphs: [
-            "شاركنا موقع الأصل وفئته والغرض من التقييم عبر النموذج المرفق، أو تواصل مع مكتب الاستشارات مباشرة عبر الهاتف أو واتساب للحصول على تقدير فوري لمدة الإنجاز.",
+            "شاركنا موقع الأصل وفئته والغرض من التقييم عبر النموذج المرفق، أو تواصل مع مكتبينا في دبي وأبوظبي مباشرة عبر الهاتف أو واتساب.",
           ],
         },
       ],
@@ -922,6 +765,8 @@ const CORE_PAGE_FIELDS = /* GraphQL */ `
 const EXTENDED_PAGE_FIELDS = /* GraphQL */ `
   ${CORE_PAGE_FIELDS}
   wcBodyAr
+  wcAbuDhabiAddressEn
+  wcAbuDhabiAddressAr
   wcHeroSlidesEn
   wcHeroSlidesAr
   wcPillarsHeadingEn
@@ -1168,6 +1013,10 @@ const NON_SERVICE_SLUGS = new Set([
   "governance",
   "contact",
   "contact-us",
+  "business-intangible-asset-valuation",
+  "business-valuation",
+  "bank-mortgage-valuations",
+  "bank-valuation",
 ]);
 
 function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
@@ -1224,6 +1073,14 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
       ar:
         findSetting((n) => n.wcOfficeAddressAr) ||
         DEFAULT_SETTINGS.officeAddress.ar,
+    },
+    abuDhabiOfficeAddress: {
+      en:
+        findSetting((n) => n.wcAbuDhabiAddressEn) ||
+        DEFAULT_SETTINGS.abuDhabiOfficeAddress.en,
+      ar:
+        findSetting((n) => n.wcAbuDhabiAddressAr) ||
+        DEFAULT_SETTINGS.abuDhabiOfficeAddress.ar,
     },
     footerCtaEyebrow: {
       en:
@@ -1383,7 +1240,6 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     return matched ? mergeServiceNode(baseService, matched) : baseService;
   });
 
-  // Append any additional WordPress service child pages published under /services/
   for (const node of wpNodes) {
     const slugLower = node.slug?.toLowerCase();
     if (!slugLower || NON_SERVICE_SLUGS.has(slugLower)) continue;
@@ -1456,7 +1312,9 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
             ? [
                 {
                   heading:
-                    node.wcHeroTitleAr?.trim() || base.sections.ar[0]?.heading || base.title.ar,
+                    node.wcHeroTitleAr?.trim() ||
+                    base.sections.ar[0]?.heading ||
+                    base.title.ar,
                   paragraphs: wpParagraphsAr,
                 },
               ]
@@ -1478,7 +1336,6 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     DEFAULT_ACCREDITATIONS
   );
 
-  // Guard against empty settingsNode unused warning if all overrides matched
   void settingsNode;
 
   return {
@@ -1551,7 +1408,6 @@ async function fetchWordPressPages(): Promise<WpPageNode[]> {
     return fullResult.nodes;
   }
 
-  // Fallback to the core 16-field query if extended mu-plugin fields are not yet deployed
   if (fullResult.hasFieldError) {
     const coreResult = await executeGraphqlQuery(WP_PAGES_QUERY_CORE);
     if (coreResult.nodes) {

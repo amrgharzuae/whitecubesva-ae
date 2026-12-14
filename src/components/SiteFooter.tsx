@@ -1,7 +1,12 @@
 import Link from "next/link";
 import type { ServiceItem, SiteSettings } from "@/lib/cms";
 import type { Locale } from "@/lib/i18n";
-import { BrandMark, CubeMarker } from "./BrandMark";
+import {
+  BrandMark,
+  CubeMarker,
+  PhoneIcon,
+  WhatsAppIcon,
+} from "./BrandMark";
 import { BookValuationButton } from "./ValuationDrawer";
 
 interface SiteFooterProps {
@@ -29,14 +34,26 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
                 {settings.footerCtaTitle[locale]}
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl">
-                {settings.officeAddress[locale]}
+                {isAr ? "دبي:" : "Dubai:"} {settings.officeAddress[locale]}
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-slate-600 max-w-xl">
+                {isAr ? "أبوظبي:" : "Abu Dhabi:"}{" "}
+                {settings.abuDhabiOfficeAddress[locale]}
               </p>
             </div>
 
-            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2.5">
               <BookValuationButton className="inline-flex items-center justify-center rounded-full bg-[#13285B] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0f204a] transition-colors cursor-pointer">
                 {isAr ? "احجز تقييماً" : "Book Valuation"}
               </BookValuationButton>
+
+              <a
+                href={settings.phoneHref}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-[#13285B] hover:border-[#C49A45] transition-colors"
+              >
+                <PhoneIcon className="h-4 w-4 text-[#C49A45]" />
+                <span dir="ltr">{settings.phoneDisplay}</span>
+              </a>
 
               <a
                 href={settings.whatsappHref}
@@ -44,8 +61,8 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-[#13285B] hover:border-[#C49A45] transition-colors"
               >
-                <CubeMarker className="w-1.5 h-1.5" />
-                <span dir="ltr">{settings.phoneDisplay}</span>
+                <WhatsAppIcon className="h-4 w-4 text-[#C49A45]" />
+                <span>{isAr ? "واتساب" : "WhatsApp"}</span>
               </a>
             </div>
           </div>
@@ -135,18 +152,28 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
           <div className="lg:col-span-3">
             <div className="h-[1.5px] w-6 bg-[#C49A45]" />
             <h3 className="mt-3.5 text-xs font-semibold uppercase text-[#13285B]">
-              {isAr ? "مكتب دبي" : "Dubai Desk"}
+              {isAr ? "مكاتبنا" : "Offices"}
             </h3>
             <div className="mt-4 space-y-3 text-sm text-slate-600">
-              <p>
+              <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={settings.phoneHref}
                   dir="ltr"
-                  className="font-semibold text-[#13285B] hover:text-[#C49A45] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#13285B] hover:text-[#C49A45] transition-colors"
                 >
-                  {settings.phoneDisplay}
+                  <PhoneIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                  <span>{settings.phoneDisplay}</span>
                 </a>
-              </p>
+                <a
+                  href={settings.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#13285B] hover:text-[#C49A45] transition-colors"
+                >
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                  <span>{isAr ? "واتساب" : "WhatsApp"}</span>
+                </a>
+              </div>
               <p>
                 <a
                   href={settings.emailHref}
@@ -157,7 +184,16 @@ export function SiteFooter({ locale, settings, services }: SiteFooterProps) {
                 </a>
               </p>
               <p className="text-xs text-slate-500 leading-relaxed">
+                <strong className="text-[#13285B]">
+                  {isAr ? "دبي:" : "Dubai:"}
+                </strong>{" "}
                 {settings.officeAddress[locale]}
+              </p>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                <strong className="text-[#13285B]">
+                  {isAr ? "أبوظبي:" : "Abu Dhabi:"}
+                </strong>{" "}
+                {settings.abuDhabiOfficeAddress[locale]}
               </p>
             </div>
           </div>

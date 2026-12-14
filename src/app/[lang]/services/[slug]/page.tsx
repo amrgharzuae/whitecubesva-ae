@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CubeMarker } from "@/components/BrandMark";
+import { CubeMarker, PhoneIcon, WhatsAppIcon } from "@/components/BrandMark";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { BookValuationButton } from "@/components/ValuationDrawer";
@@ -174,14 +174,24 @@ export default async function ServiceDetailPage({
                     >
                       {isAr ? "اطلب هذا التقييم" : "Request This Valuation"}
                     </BookValuationButton>
-                    <a
-                      href={snapshot.settings.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:border-[#C49A45] transition-colors"
-                    >
-                      <span dir="ltr">{snapshot.settings.phoneDisplay}</span>
-                    </a>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <a
+                        href={snapshot.settings.phoneHref}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:border-[#C49A45] transition-colors"
+                      >
+                        <PhoneIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                        <span>{isAr ? "اتصل الآن" : "Call Now"}</span>
+                      </a>
+                      <a
+                        href={snapshot.settings.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:border-[#C49A45] transition-colors"
+                      >
+                        <WhatsAppIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                        <span>{isAr ? "واتساب" : "WhatsApp"}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </Reveal>

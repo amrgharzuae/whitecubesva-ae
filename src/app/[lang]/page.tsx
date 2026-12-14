@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BrandMark, CubeMarker } from "@/components/BrandMark";
+import {
+  BrandMark,
+  CubeMarker,
+  PhoneIcon,
+  WhatsAppIcon,
+} from "@/components/BrandMark";
 import { HeroSlider } from "@/components/HeroSlider";
 import { QuickValuationForm } from "@/components/QuickValuationForm";
 import { Reveal } from "@/components/Reveal";
@@ -81,22 +86,30 @@ export default async function HomePage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="#services-explorer"
-                className="inline-flex items-center justify-center rounded-full bg-[#F7F8FA] border border-slate-200/80 px-5 py-3 text-xs sm:text-sm font-semibold text-[#13285B] transition-colors hover:border-[#C49A45] hover:bg-white"
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={settings.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[#13285B] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f204a] transition-colors"
               >
-                {isAr ? "استكشف الخدمات" : "Explore Services"}
-              </Link>
+                <PhoneIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                <span>{isAr ? "اتصل:" : "Call"}</span>
+                <span dir="ltr">{settings.phoneDisplay}</span>
+              </a>
               <a
                 href={settings.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-xs sm:text-sm font-semibold text-[#13285B] hover:border-[#C49A45] transition-colors"
               >
-                <CubeMarker className="w-1.5 h-1.5" />
-                <span dir="ltr">{settings.phoneDisplay}</span>
+                <WhatsAppIcon className="h-3.5 w-3.5 text-[#C49A45]" />
+                <span>{isAr ? "واتساب" : "WhatsApp"}</span>
               </a>
+              <Link
+                href="#services-explorer"
+                className="inline-flex items-center justify-center rounded-full bg-[#F7F8FA] border border-slate-200/80 px-5 py-3 text-xs sm:text-sm font-semibold text-[#13285B] transition-colors hover:border-[#C49A45] hover:bg-white"
+              >
+                {isAr ? "الخدمات" : "Explore Services"}
+              </Link>
             </div>
           </div>
 
@@ -180,7 +193,7 @@ export default async function HomePage({
                       <BrandMark locale={locale} inverted size="sm" />
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#C49A45] border border-white/15">
                         <CubeMarker className="w-1.5 h-1.5" />
-                        {pillar1.badge || "RICS"}
+                        {pillar1.badge || "DLD • ADREC"}
                       </span>
                     </div>
                     <h3 className="font-display mt-6 text-2xl sm:text-3xl font-semibold text-white">
@@ -237,7 +250,7 @@ export default async function HomePage({
                       <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-semibold text-[#13285B] border border-slate-200/70">
                         <CubeMarker className="w-1.5 h-1.5" />
                         {pillar3.badge ||
-                          (isAr ? "تغطية إماراتية شاملة" : "UAE-Wide Coverage")}
+                          (isAr ? "دبي وأبوظبي" : "Dubai & Abu Dhabi")}
                       </span>
                       <h3 className="font-display mt-5 text-2xl sm:text-3xl font-semibold text-[#13285B]">
                         {pillar3.title}
@@ -248,11 +261,11 @@ export default async function HomePage({
                     </div>
                     <div className="sm:col-span-4 relative h-40 rounded-xl overflow-hidden border border-slate-200/80 bg-white">
                       <Image
-                        src="/images/hero-industrial.jpg"
+                        src="/images/plant-machinery.jpg"
                         alt={
                           isAr
-                            ? "تقييم الأصول الصناعية والتجارية في الإمارات"
-                            : "UAE commercial and industrial valuation coverage"
+                            ? "تقييم المصانع والآلات والمعدات في دبي وأبوظبي"
+                            : "Plant and machinery valuation in Dubai and Abu Dhabi"
                         }
                         fill
                         sizes="(max-width: 768px) 100vw, 25vw"

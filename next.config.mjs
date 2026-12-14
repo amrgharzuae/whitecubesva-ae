@@ -43,7 +43,17 @@ const nextConfig = {
       },
       {
         source: "/bank-valuation",
-        destination: "/en/services/bank-mortgage-valuations",
+        destination: "/en/services",
+        permanent: true,
+      },
+      {
+        source: "/en/services/bank-mortgage-valuations",
+        destination: "/en/services",
+        permanent: true,
+      },
+      {
+        source: "/ar/services/bank-mortgage-valuations",
+        destination: "/ar/services",
         permanent: true,
       },
       {
@@ -53,12 +63,32 @@ const nextConfig = {
       },
       {
         source: "/business-valuation",
-        destination: "/en/services/business-intangible-asset-valuation",
+        destination: "/en/services",
+        permanent: true,
+      },
+      {
+        source: "/en/services/business-intangible-asset-valuation",
+        destination: "/en/services",
+        permanent: true,
+      },
+      {
+        source: "/ar/services/business-intangible-asset-valuation",
+        destination: "/ar/services",
         permanent: true,
       },
       {
         source: "/rera-dld-advisory",
-        destination: "/en/services/rera-dld-advisory",
+        destination: "/en/services/dld-adrec-advisory",
+        permanent: true,
+      },
+      {
+        source: "/en/services/rera-dld-advisory",
+        destination: "/en/services/dld-adrec-advisory",
+        permanent: true,
+      },
+      {
+        source: "/ar/services/rera-dld-advisory",
+        destination: "/ar/services/dld-adrec-advisory",
         permanent: true,
       },
       {
