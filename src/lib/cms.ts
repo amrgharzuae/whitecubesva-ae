@@ -252,8 +252,8 @@ const DEFAULT_SLIDES: HeroSlideItem[] = [
 
 const DEFAULT_HOME: HomeContent = {
   heroEyebrow: {
-    en: "DLD & ADREC Aligned Valuations • Dubai & Abu Dhabi",
-    ar: "تقييمات متوافقة مع DLD وADREC • دبي وأبوظبي",
+    en: "DLD & ADREC ACCREDITED • DUBAI & ABU DHABI VALUATION ADVISORY",
+    ar: "معتمد لدى DLD و ADREC • استشارات التقييم في دبي وأبوظبي",
   },
   heroTitle: {
     en: "Before You Sell, Value First.",
@@ -1032,7 +1032,13 @@ function mergeCmsSnapshot(wpNodes: WpPageNode[]): CmsSnapshot {
     bySlug.get("front-page") ||
     bySlug.get("homepage") ||
     wpNodes.find((n) => n.uri === "/" || n.uri === "/home/") ||
-    wpNodes.find((n) => n.wcHeroTitleEn || n.wcHeroTitleAr);
+    wpNodes.find(
+      (n) =>
+        n.wcHeroTitleEn ||
+        n.wcHeroTitleAr ||
+        n.wcHeroEyebrowEn ||
+        n.wcHeroEyebrowAr
+    );
 
   const contactNode = bySlug.get("contact") || bySlug.get("contact-us");
   const settingsNode = homeNode || contactNode || wpNodes[0];

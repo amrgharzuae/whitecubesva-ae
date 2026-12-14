@@ -214,11 +214,15 @@ add_action( 'save_post_page', function ( int $post_id ) {
 	}
 
 	foreach ( wc_headless_field_definitions() as $field ) {
-		list( , $meta_key, $type ) = $field;
+		list( $graphql_name, $meta_key, $type ) = $field;
 		if ( ! isset( $_POST[ $meta_key ] ) ) {
 			continue;
 		}
 		$raw = wp_unslash( $_POST[ $meta_key ] );
+		// Clean up legacy prefixed or camelCase meta keys so stale values never shadow updates.
+		delete_post_meta( $post_id, '_' . $meta_key );
+		delete_post_meta( $post_id, $graphql_name );
+
 		if ( '' === trim( (string) $raw ) ) {
 			delete_post_meta( $post_id, $meta_key );
 			continue;
@@ -229,45 +233,84 @@ add_action( 'save_post_page', function ( int $post_id ) {
 }, 10 );
 
 /**
- * Trigger on-demand Next.js revalidation whenever a published Page is saved.
+ * Queue a single on-demand Next.js revalidation request at shutdown after all post meta updates commit.
  * Configure WC_REVALIDATE_URL and WC_REVALIDATE_SECRET in wp-config.php:
  *   define( 'WC_REVALIDATE_URL', 'https://whitecubesva.ae/api/revalidate' );
  *   define( 'WC_REVALIDATE_SECRET', 'your-secret-here' );
  */
-add_action( 'save_post_page', function ( int $post_id, WP_Post $post ) {
+function wc_queue_nextjs_revalidation( int $post_id ): void {
+	static $queued = array();
+	if ( isset( $queued[ $post_id ] ) ) {
+		return;
+	}
+
+	$post = get_post( $post_id );
+	if ( ! $post || 'page' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+
+	$queued[ $post_id ] = $post->post_name;
+
+	if ( 1 === count( $queued ) ) {
+		add_action( 'shutdown', function () use ( &$queued ) {
+			$revalidate_url = defined( 'WC_REVALIDATE_URL' )
+				? WC_REVALIDATE_URL
+				: ( getenv( 'WC_REVALIDATE_URL' ) ?: 'https://whitecubesva.ae/api/revalidate' );
+			$secret = defined( 'WC_REVALIDATE_SECRET' )
+				? WC_REVALIDATE_SECRET
+				: ( getenv( 'WC_REVALIDATE_SECRET' ) ?: '' );
+
+			if ( empty( $secret ) ) {
+				return;
+			}
+
+			foreach ( $queued as $slug ) {
+				wp_remote_post(
+					$revalidate_url,
+					array(
+						'timeout'  => 3,
+						'blocking' => false,
+						'headers'  => array(
+							'Content-Type'        => 'application/json',
+							'x-revalidate-secret' => $secret,
+						),
+						'body'     => wp_json_encode(
+							array(
+								'tag'  => 'cms',
+								'slug' => $slug,
+							)
+						),
+					)
+				);
+			}
+		} );
+	}
+}
+
+add_action( 'save_post_page', function ( int $post_id ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
 	}
-	if ( wp_is_post_revision( $post_id ) || 'publish' !== $post->post_status ) {
-		return;
+	wc_queue_nextjs_revalidation( $post_id );
+}, 20 );
+
+add_action( 'updated_post_meta', function ( $meta_id, int $post_id, string $meta_key ) {
+	if ( 0 === strpos( $meta_key, 'wc_' ) || 0 === strpos( $meta_key, '_wc_' ) || 0 === strpos( $meta_key, 'wcHero' ) ) {
+		wc_queue_nextjs_revalidation( $post_id );
 	}
+}, 10, 3 );
 
-	$revalidate_url = defined( 'WC_REVALIDATE_URL' )
-		? WC_REVALIDATE_URL
-		: ( getenv( 'WC_REVALIDATE_URL' ) ?: 'https://whitecubesva.ae/api/revalidate' );
-	$secret = defined( 'WC_REVALIDATE_SECRET' )
-		? WC_REVALIDATE_SECRET
-		: ( getenv( 'WC_REVALIDATE_SECRET' ) ?: '' );
-
-	if ( empty( $secret ) ) {
-		return;
+add_action( 'added_post_meta', function ( $meta_id, int $post_id, string $meta_key ) {
+	if ( 0 === strpos( $meta_key, 'wc_' ) || 0 === strpos( $meta_key, '_wc_' ) || 0 === strpos( $meta_key, 'wcHero' ) ) {
+		wc_queue_nextjs_revalidation( $post_id );
 	}
+}, 10, 3 );
 
-	wp_remote_post(
-		$revalidate_url,
-		array(
-			'timeout'  => 3,
-			'blocking' => false,
-			'headers'  => array(
-				'Content-Type'        => 'application/json',
-				'x-revalidate-secret' => $secret,
-			),
-			'body'     => wp_json_encode(
-				array(
-					'tag'  => 'cms',
-					'slug' => $post->post_name,
-				)
-			),
-		)
-	);
-}, 20, 2 );
+add_action( 'deleted_post_meta', function ( $meta_ids, int $post_id, string $meta_key ) {
+	if ( 0 === strpos( $meta_key, 'wc_' ) || 0 === strpos( $meta_key, '_wc_' ) || 0 === strpos( $meta_key, 'wcHero' ) ) {
+		wc_queue_nextjs_revalidation( $post_id );
+	}
+}, 10, 3 );
