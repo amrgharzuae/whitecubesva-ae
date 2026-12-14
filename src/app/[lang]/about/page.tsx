@@ -8,7 +8,7 @@ import { BookValuationButton } from "@/components/ValuationDrawer";
 import { getCmsSnapshot } from "@/lib/cms";
 import { buildAlternatesMetadata, isValidLocale, type Locale } from "@/lib/i18n";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

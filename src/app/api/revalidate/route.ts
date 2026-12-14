@@ -2,6 +2,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 function extractSecret(request: NextRequest, bodySecret?: unknown): string {
   const headerSecret = request.headers.get("x-revalidate-secret");
   if (headerSecret) return headerSecret;
@@ -39,7 +41,12 @@ async function handleRevalidate(request: NextRequest) {
   if (!expectedSecret || providedSecret !== expectedSecret) {
     return NextResponse.json(
       { revalidated: false, message: "Invalid or missing REVALIDATE_SECRET." },
-      { status: 401 }
+      {
+        status: 401,
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
     );
   }
 
@@ -77,12 +84,19 @@ async function handleRevalidate(request: NextRequest) {
     revalidatePath("/sitemap.xml");
   }
 
-  return NextResponse.json({
-    revalidated: true,
-    tag: tagParam || "cms",
-    path: pathParam || "all",
-    timestamp: new Date().toISOString(),
-  });
+  return NextResponse.json(
+    {
+      revalidated: true,
+      tag: tagParam || "cms",
+      path: pathParam || "all",
+      timestamp: new Date().toISOString(),
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    }
+  );
 }
 
 export async function POST(request: NextRequest) {

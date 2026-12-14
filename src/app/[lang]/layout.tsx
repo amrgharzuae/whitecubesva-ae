@@ -76,7 +76,7 @@ const ibmArabic = localFont({
   display: "swap",
 });
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return [{ lang: "en" }, { lang: "ar" }];

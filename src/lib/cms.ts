@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import type { Locale } from "./i18n";
 
 export const WORDPRESS_API_URL =
@@ -1370,7 +1370,10 @@ async function executeGraphqlQuery(query: string): Promise<{
         Accept: "application/json",
       },
       body: JSON.stringify({ query }),
-      cache: "no-store",
+      next: {
+        revalidate: 300,
+        tags: ["cms", "cms-pages"],
+      },
       signal: AbortSignal.timeout(6000),
     });
 
@@ -1418,17 +1421,10 @@ async function fetchWordPressPages(): Promise<WpPageNode[]> {
   return [];
 }
 
-export const getCmsSnapshot = unstable_cache(
-  async (): Promise<CmsSnapshot> => {
-    const wpNodes = await fetchWordPressPages();
-    return mergeCmsSnapshot(wpNodes);
-  },
-  ["whitecubes-cms-snapshot"],
-  {
-    tags: ["cms", "cms-pages"],
-    revalidate: 3600,
-  }
-);
+export const getCmsSnapshot = cache(async (): Promise<CmsSnapshot> => {
+  const wpNodes = await fetchWordPressPages();
+  return mergeCmsSnapshot(wpNodes);
+});
 
 export async function getServiceBySlug(
   slug: string
